@@ -214,3 +214,4 @@ input[type=date]{font:inherit;color:var(--fg);background:var(--surface2);border:
 .sesspill[hidden]{display:none}
 .wk-spacer{height:150px}
 .wk-rest:not(.resting) .wk-time{font-size:1.4rem}
+.wk-warm.full{opacity:.7}

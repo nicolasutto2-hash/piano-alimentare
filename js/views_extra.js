@@ -90,7 +90,9 @@ function viewAllena(){
     h += clocksCard() + `<div class="chips" style="margin:10px 0">${tr.map(d=>`<button class="chip ${d===di?'on':''}" data-act="wday" data-i="${d}">${DAYS[d]}${d===dayIdx(todayStr())?' · oggi':''}</button>`).join('')}</div>
       <section class="card wk-head"><div class="row between"><div><h2>${esc(mt.name||DAYS_LONG[di])}</h2><div class="small muted">${DAYS_LONG[di]} · ${exs.length} esercizi</div></div><div class="wk-pct num">${pct}%</div></div>
       <div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div><div class="small muted num" style="margin-top:6px">${dn} di ${tot} serie</div>
-      ${mt.warm?`<details style="margin-top:8px"><summary class="small">Riscaldamento e defaticamento</summary><div class="small muted" style="margin-top:6px"><b>Riscaldamento:</b> ${esc(mt.warm)}${mt.cardio?`<br><b>Defaticamento:</b> ${esc(mt.cardio)}`:''}</div></details>`:''}</section>`;
+</section>`;
+    const wdone = !!((S.wlog.warm||{})[todayStr()]) && di===dayIdx(todayStr());
+    if(mt.warm) h += `<section class="card wk-warm ${wdone?'full':''}"><div class="row between"><h3>Riscaldamento</h3>${wdone?'<span class="pill">Fatto</span>':''}</div><p class="small" style="margin:6px 0 10px">${esc(mt.warm)}</p>${wdone?'':`<button class="btn pri" data-act="warmdone">Riscaldamento fatto</button>`}</section>`;
     if(!exs.length) h += `<div class="note">Nessun esercizio in questo giorno. Caricali da "Gestisci la scheda".</div>`;
     exs.forEach((e,i)=>{
       const img = S.exImg[e.id], tdy = setsToday(e.id), ls = lastSession(e.id), pr = progression(e), full = done[i]>=e.sets, open = e.id===openId;
@@ -112,6 +114,7 @@ function viewAllena(){
       }
       h += `</section>`;
     });
+    if(mt.cardio) h += `<section class="card"><h3>Defaticamento</h3><p class="small muted" style="margin:6px 0 0">${esc(mt.cardio)}</p></section>`;
     if(exs.length && dn>=tot) h += `<section class="card" style="border:2px solid var(--accent)"><h3>Allenamento completato</h3><p class="small muted" style="margin:6px 0 0">Ottimo lavoro. Bevi, mangia il pasto post workout e fai un po' di stretching leggero.</p></section>`;
   }
   const ss = loadSess();
