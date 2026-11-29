@@ -41,6 +41,10 @@ const F = {
   succo:{n:"Succo d'arancia",k:40,p:0.7,c:9,f:0.2,cat:'bev',step:250,unit:'ml'},
   verdure:{n:'Verdure miste cotte',k:25,p:1.8,c:3.5,f:0.3,cat:'verd',step:100},
   frutta:{n:'Frutta fresca di stagione',k:55,p:0.7,c:12,f:0.3,cat:'verd',step:100},
+  marmellata:{n:'Marmellata',k:250,p:0.4,c:62,f:0.1,cat:'disp',step:50},
+  salmone:{n:'Salmone (filetto)',k:200,p:20,c:0,f:13,cat:'carne',step:50},
+  bovino:{n:'Manzo magro (tagliata)',k:130,p:22,c:0,f:4.5,cat:'carne',step:50},
+  gnocchi:{n:'Gnocchi di patate',k:150,p:3.5,c:33,f:0.4,cat:'cer',step:100},
   pizza:{n:'Pizza margherita',k:270,p:11,c:33,f:10,cat:'disp',step:100}
 };
 
@@ -60,14 +64,22 @@ const POOLS = {
     {n:'Uova strapazzate e pane', i:[['uova',120],['albume',60],['pane',90]]},
     {n:'Pancake proteici all\'avena', i:[['avena',60],['albume',120],['uova',60],['cacao',5],['miele',10],['arachidi',10]]},
     {n:'Cereali integrali e yogurt greco', i:[['cereali',70],['yogurt',250]]},
-    {n:'Pane con ricotta e miele', i:[['pane',100],['ricotta',80],['miele',15]]}
+    {n:'Pane con ricotta e miele', i:[['pane',100],['ricotta',80],['miele',15]]},
+    {n:'Pane tostato, marmellata e uova strapazzate', i:[['pane',80],['marmellata',30],['uova',120],['albume',60]]},
+    {n:'Pane tostato con crema di arachidi e miele, con yogurt greco', i:[['pane',90],['arachidi',20],['miele',15],['yogurt',150]]},
+    {n:'Pane tostato, marmellata e yogurt greco', i:[['pane',90],['marmellata',30],['yogurt',200]]},
+    {n:'Avena e yogurt greco con crema di arachidi', i:[['avena',60],['yogurt',200],['arachidi',15],['miele',10]]}
   ],
   spuntino:[
     {n:'Yogurt greco con miele e frutta secca', i:[['yogurt',170],['miele',10],['fsecca',10]]},
     {n:'Gallette con crema di arachidi', i:[['gallette',25],['arachidi',12]]},
     {n:'Barretta proteica', i:[['barretta',50]]},
     {n:'Manciata di frutta secca', i:[['fsecca',30]]},
-    {n:'Ricotta con miele', i:[['ricotta',100],['miele',10]]}
+    {n:'Ricotta con miele', i:[['ricotta',100],['miele',10]]},
+    {n:'Pane tostato con crema di arachidi', i:[['pane',50],['arachidi',15]]},
+    {n:'Gallette con tacchino arrosto', i:[['gallette',25],['tacarr',60]]},
+    {n:'Frutta secca e barretta proteica', i:[['fsecca',15],['barretta',50]]},
+    {n:'Yogurt greco con crema di arachidi', i:[['yogurt',170],['arachidi',10]]}
   ],
   pre:[
     {n:"Pre workout in polvere (400 ml d'acqua)", fixed:{k:10,p:0,c:2,f:0}}
@@ -85,13 +97,19 @@ const POOLS = {
     {n:'Riso e tonno', i:[['riso',90],['tonno',120],['olio',15]]},
     {n:'Piadina con pollo e uovo', i:[['piadina',100],['pollo',120],['uova',60],['olio',8]]},
     {n:'Riso alla cantonese semplice', i:[['riso',90],['uova',120],['prosciutto',40],['soia',10],['olio',10]]},
-    {n:'Pasta al tonno e pomodoro', i:[['pasta',85],['tonno',100],['passata',150],['olio',15]]}
+    {n:'Pasta al tonno e pomodoro', i:[['pasta',85],['tonno',100],['passata',150],['olio',15]]},
+    {n:'Gnocchi di patate al ragù di manzo', i:[['gnocchi',250],['manzo',100],['passata',150],['olio',8]]},
+    {n:'Piadina con tacchino e uovo', i:[['piadina',100],['tacchino',120],['uova',60],['olio',8]]},
+    {n:'Pasta con polpette di manzo', i:[['pasta',80],['manzo',120],['passata',150],['olio',8]]},
+    {n:'Pasta al pomodoro con pollo a straccetti', i:[['pasta',80],['pollo',130],['passata',150],['olio',10]]}
   ],
   merenda:[
     {n:'Panino con tacchino arrosto', i:[['pane',60],['tacarr',50],['olio',3]]},
     {n:'Yogurt greco con cereali', i:[['yogurt',200],['cereali',30]]},
     {n:'Pane con ricotta e miele', i:[['pane',60],['ricotta',40],['miele',10]]},
-    {n:'Barretta proteica e gallette', i:[['barretta',50],['gallette',10]]}
+    {n:'Barretta proteica e gallette', i:[['barretta',50],['gallette',10]]},
+    {n:'Pane tostato con crema di arachidi', i:[['pane',50],['arachidi',12]]},
+    {n:'Gallette con tacchino arrosto', i:[['gallette',20],['tacarr',50]]}
   ],
   cena:[
     {n:'Pollo alla piastra e patate al forno', i:[['pollo',170],['patate',300],['olio',15]]},
@@ -99,7 +117,12 @@ const POOLS = {
     {n:'Frittata di 3 uova con patate', i:[['uova',180],['patate',250],['parmigiano',15],['olio',8]]},
     {n:'Pesce bianco con pane e patate', i:[['pesce',220],['pane',80],['patate',100],['olio',12]]},
     {n:'Pasta al forno semplice', i:[['pasta',80],['manzo',80],['passata',120],['parmigiano',20],['olio',5]]},
-    {n:'Tacchino e riso', i:[['tacchino',180],['riso',80],['olio',10]]}
+    {n:'Tacchino e riso', i:[['tacchino',180],['riso',80],['olio',10]]},
+    {n:'Salmone al forno con patate', i:[['salmone',160],['patate',300],['olio',8]]},
+    {n:'Tagliata di manzo con patate', i:[['bovino',160],['patate',300],['olio',10]]},
+    {n:'Pollo al limone con riso', i:[['pollo',170],['riso',80],['olio',12]]},
+    {n:'Polpette di tacchino al sugo con pane', i:[['tacchino',170],['passata',150],['pane',80],['olio',8]]},
+    {n:'Hamburger di pollo con pane e patate', i:[['pollo',160],['pane',70],['patate',200],['olio',8]]}
   ]
 };
 // cene fuori del weekend: valori stimati per porzione (non cucinati da te)
@@ -132,17 +155,17 @@ function defaultPlan(w=0, allow, snacks=true){
     const we = d>=5;
     plan.push({
       pre: 0,
-      post: pick('post', d + w, 5),
-      colazione: pick('colazione', d + w, 5),
-      spuntino: snacks ? pick('spuntino', d + 1 + w*2, 5) : -1,
-      pranzo: pick('pranzo', d + w*2, 6),
-      merenda: (we || !snacks) ? -1 : pick('merenda', d + w, 4),
-      cena: we ? (CFG.eatOut ? ((d-5) + w) % 4 : pick('cena', (d-5) + w, 6)) : pick('cena', d + 2 + w*2, 6)
+      post: pick('post', d + w, POOLS.post.length),
+      colazione: pick('colazione', d + w, POOLS.colazione.length),
+      spuntino: snacks ? pick('spuntino', d + 1 + w*2, POOLS.spuntino.length) : -1,
+      pranzo: pick('pranzo', d + w*2, POOLS.pranzo.length),
+      merenda: (we || !snacks) ? -1 : pick('merenda', d + w, POOLS.merenda.length),
+      cena: we ? (CFG.eatOut ? ((d-5) + w) % 4 : pick('cena', (d-5) + w, POOLS.cena.length)) : pick('cena', d + 2 + w*2, POOLS.cena.length)
     });
   }
   return plan;
 }
-const PLAN_WEEKS = 4;
+const PLAN_WEEKS = 4, MENU_VER = 2; // MENU_VER: sale quando si aggiungono piatti, rigenera il menù una volta
 const allPlans = (allow, snacks) => [...Array(PLAN_WEEKS)].map((_,w)=>defaultPlan(w, allow, snacks));
 function poolFor(day, slot){
   if(slot==='cena' && day>=5 && CFG.eatOut) return OUT;
@@ -257,5 +280,24 @@ const REC = {
  'cena:2':[30,['Taglia le patate a cubetti e cuocile in padella con un po\' d\'olio e coperchio, 15 minuti.','Sbatti le uova{ con il parmigiano} e un pizzico di sale, versale sulle patate.','Cuoci 4-5 minuti per lato, girando la frittata con un piatto.']],
  'cena:3':[25,['Condisci il pesce con olio, limone e un pizzico di sale.','Cuocilo in padella o al forno a 200 °C per 10-12 minuti.','Servi con il pane e le patate.']],
  'cena:4':[45,['Cuoci la pasta molto al dente. Prepara un ragù veloce con manzo e passata (15 minuti).','In una pirofila alterna pasta e ragù{ e parmigiano}.','{Gratina|Scalda} in forno a 200 °C per 15 minuti.']],
- 'cena:5':[25,['Cuoci il riso e scolalo.','Cuoci il tacchino a fette in padella con un filo d\'olio, 4-5 minuti per lato.','Servi insieme e condisci con l\'olio a crudo.']]
+ 'cena:5':[25,['Cuoci il riso e scolalo.','Cuoci il tacchino a fette in padella con un filo d\'olio, 4-5 minuti per lato.','Servi insieme e condisci con l\'olio a crudo.']],
+ 'colazione:5':[10,["Tosta il pane.","Sbatti uova e albume con un pizzico di sale e cuocili in padella antiaderente a fuoco medio, mescolando.","Spalma la marmellata sul pane e servi con le uova."]],
+ 'colazione:6':[4,["Tosta il pane.","Spalma la crema di arachidi e aggiungi il miele.","Servi con lo yogurt greco a parte."]],
+ 'colazione:7':[4,["Tosta il pane e spalma la marmellata.","Servi con lo yogurt greco."]],
+ 'colazione:8':[3,["Versa lo yogurt in una ciotola e aggiungi l'avena.","Completa con la crema di arachidi e il miele."]],
+ 'spuntino:5':[3,["Tosta il pane e spalma la crema di arachidi."]],
+ 'spuntino:6':[2,["Farcisci le gallette con il tacchino arrosto."]],
+ 'spuntino:7':[0,["Nessuna preparazione: pesa la frutta secca la prima volta e usa quella misura."]],
+ 'spuntino:8':[2,["Metti lo yogurt in un contenitore e aggiungi la crema di arachidi."]],
+ 'merenda:4':[3,["Tosta il pane e spalma la crema di arachidi."]],
+ 'merenda:5':[2,["Farcisci le gallette con il tacchino arrosto."]],
+ 'pranzo:6':[35,["Rosola il macinato in padella con un filo d'olio.","Aggiungi la passata e cuoci 10-12 minuti, con sale e pepe.","Cuoci gli gnocchi in acqua salata: sono pronti quando vengono a galla.","Scolali e condisci con il ragù."]],
+ 'pranzo:7':[15,["Cuoci il tacchino a fettine in padella, 3-4 minuti per lato.","Cuoci l'uovo (sodo o all'occhio di bue).","Scalda la piadina e farciscila con il tacchino e l'uovo."]],
+ 'pranzo:8':[35,["Forma delle polpette con il macinato, sale e pepe.","Rosolale in padella con poco olio, poi aggiungi la passata e cuoci 12-15 minuti.","Cuoci la pasta al dente e servi con le polpette."]],
+ 'pranzo:9':[20,["Taglia il pollo a straccetti e cuocilo in padella con poco olio, 5-6 minuti.","Aggiungi la passata e cuoci altri 8 minuti.","Cuoci la pasta al dente, scolala e condisci con il sugo di pollo."]],
+ 'cena:6':[40,["Scalda il forno a 200 °C. Taglia le patate a spicchi, condiscile con olio e sale e infornale per 30-35 minuti.","Aggiungi il salmone nella teglia dopo 15 minuti, con sale e limone.","Servi insieme quando il salmone è cotto al centro."]],
+ 'cena:7':[30,["Scalda bene una padella o la piastra e cuoci la tagliata 3-4 minuti per lato, secondo la cottura che preferisci.","Falla riposare 2 minuti e tagliala a fette.","Servi con le patate al forno o in padella."]],
+ 'cena:8':[25,["Cuoci il riso e scolalo.","Cuoci il pollo in padella con poco olio e un po' di succo di limone, 5-6 minuti per lato.","Servi insieme e condisci con l'olio a crudo."]],
+ 'cena:9':[35,["Forma delle polpette con il tacchino, sale e pepe.","Rosolale in padella con poco olio, aggiungi la passata e cuoci 12-15 minuti.","Servi con il pane."]],
+ 'cena:10':[30,["Forma un hamburger con il pollo (macinato o tritato) e un pizzico di sale.","Cuocilo in padella o sulla piastra, 5-6 minuti per lato, fino a cottura al centro.","Servi nel pane con le patate al forno o in padella."]]
 };

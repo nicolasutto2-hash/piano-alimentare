@@ -7,8 +7,8 @@ const ACT = {
 };
 const SPORTS = {palestra:{n:'Palestra', met:5}, calcio:{n:'Calcio', met:8}, corsa:{n:'Corsa', met:9.5}, nuoto:{n:'Nuoto', met:7}, ciclismo:{n:'Ciclismo', met:7.5}, altro:{n:'Altro sport', met:6}};
 const GOALS = {lose:'Perdere peso', recomp:'Definirmi', maintain:'Mantenere il peso', gain:'Mettere massa'};
-const EXCL = {formaggi:['ricotta'], pesce:['tonno','pesce'], uova:['uova','albume'], fruttasecca:['fsecca','arachidi'], carne:['pollo','tacchino','manzo','prosciutto','tacarr']};
-const LACTOSE = ['yogurt','ricotta','latte'], GLUTEN = ['pasta','pane','avena','cereali','piadina','soia'];
+const EXCL = {formaggi:['ricotta'], pesce:['tonno','pesce','salmone'], uova:['uova','albume'], fruttasecca:['fsecca','arachidi'], carne:['pollo','tacchino','manzo','prosciutto','tacarr','bovino']};
+const LACTOSE = ['yogurt','ricotta','latte'], GLUTEN = ['pasta','pane','avena','cereali','piadina','soia','gnocchi'];
 const clampN = (x,a,b) => Math.min(b, Math.max(a, x));
 
 function newProfile(){
@@ -223,6 +223,7 @@ function finishProfile(){
   if(!legacy){ S.settings.target = c.target; S.settings.trainBonus = c.trainBonus; S.settings.train = [...(p.trainDays||[])].sort((a,b)=>a-b); }
   S.settings.pTarget = c.p; S.settings.fTarget = c.f;
   if(!legacy && planChanged) S.settings.plans = allPlans(allowedMap(p.excl), p.snacks!==false);
+  S.settings.menuVer = MENU_VER;
   repairPlans();
   if(!old){
     S.settings.startWeek = S.settings.startWeek || shift(todayStr(), -dayIdx(todayStr()));
