@@ -1,5 +1,5 @@
 // Prima la rete (aggiornamenti subito), poi la copia salvata per usare l'app senza internet.
-const CACHE = 'palestra-v3';
+const CACHE = 'palestra-v4';
 const CORE = ['./', 'index.html', 'style.css', 'app.js','moves.js','body.js','img/abduct.jpg','img/cavi.jpg','img/chest.jpg','img/chestpl.jpg','img/dumbbell.jpg','img/fly.jpg','img/hipthrust.jpg','img/lat.jpg','img/legcurl.jpg','img/legext.jpg','img/legpress.jpg','img/lowrow.jpg','img/rowpl.jpg','img/upperback.jpg', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
