@@ -177,7 +177,7 @@ function finishSession(){
   var ds=e.sets.filter(function(x){return x.done;}).map(function(x){return {kg:num(x.kg),reps:num(x.reps),w:!!x.w,pr:!!x.pr};});
   if(ds.length)exs.push({name:e.name,muscles:e.muscles,sets:ds});
  });
- if(!exs.some(function(e){return e.sets.some(function(x){return !x.w;});})){if(!confirm('Nessuna serie completata. Vuoi uscire senza salvare?'))return;SESS=null;saveSess();render();return;}
+ if(!exs.some(function(e){return e.sets.some(function(x){return !x.w;});})){ask('Nessuna serie completata. Vuoi uscire senza salvare?',function(){SESS=null;saveSess();render();},'Esci');return;}
  var log={id:uid(),date:ymd(new Date()),dayId:s.dayId,name:s.name,start:s.start,min:min,exs:exs};
  S.logs.push(log);save();SESS=null;saveSess();
  V.sheet={t:'done',log:log};V.tab='home';render();
@@ -453,12 +453,14 @@ function wake(){try{if(SESS&&!wl&&navigator.wakeLock){navigator.wakeLock.request
 document.addEventListener('visibilitychange',function(){if(!document.hidden)wake();});
 function unlockAudio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
 function beep(){try{if(!AC)return;[0,.22,.44].forEach(function(t,i){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=i===2?1046:784;g.gain.value=.15;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.14);});}catch(e){}}
+function ask(msg,fn,ok){V.dlg={msg:msg,fn:fn,ok:ok||'Conferma'};render();}
+function vDlg(){return V.dlg?'<div class="ov dlg" data-a="dlgno"><div class="dbox"><p>'+esc(V.dlg.msg)+'</p><div class="row" style="gap:10px;margin-top:18px"><button class="btn sec2 sm sp" data-a="dlgno">Annulla</button><button class="btn sm sp" data-a="dlgok">'+esc(V.dlg.ok)+'</button></div></div></div>':'';}
 /* render */
 var app=document.getElementById('app');
 function render(){
  var keep={};[].forEach.call(document.querySelectorAll('[data-keep]'),function(e){keep[e.getAttribute('data-keep')]=e.scrollTop;});
  var wy=window.scrollY,main={home:vHome,plan:vPlan,prog:vProg,prof:vProfile}[V.tab]();
- app.innerHTML='<div class="wrap">'+main+'</div>'+nav()+vSheet()+vSess();
+ app.innerHTML='<div class="wrap">'+main+'</div>'+nav()+vSheet()+vSess()+vDlg();
  document.body.classList.toggle('lock',!!(V.sheet||SESS));
  wake();
  [].forEach.call(document.querySelectorAll('[data-keep]'),function(e){var k=e.getAttribute('data-keep');if(keep[k])e.scrollTop=keep[k];});
@@ -485,18 +487,20 @@ function closeSheet(){V.sheet=null;render();}
 document.addEventListener('click',function(ev){
  var el=ev.target.closest('[data-a]');if(!el)return;
  var a=el.getAttribute('data-a'),D=function(k){return el.getAttribute('data-'+k);};
+ if(a==='dlgok'){var f=V.dlg.fn;V.dlg=null;render();f();return;}
+ if(a==='dlgno'){if(ev.target===el||el.tagName==='BUTTON'){V.dlg=null;render();}return;}
  if(a==='ovclose'){if(ev.target===el&&V.sheet&&V.sheet.t!=='done')closeSheet();return;}
  if(a==='tab'){V.tab=D('v');V.bar=-1;render();window.scrollTo(0,0);}
  else if(a==='close')closeSheet();
  else if(a==='dayf'){V.day=D('id');render();}
  else if(a==='day'){V.day=D('id');V.tab='plan';render();window.scrollTo(0,0);}
- else if(a==='start'){var d=dayById(D('id'));if(d){if(SESS&&!confirm('Hai già un allenamento in corso. Vuoi sostituirlo?'))return;startSession(d);}}
+ else if(a==='start'){var d=dayById(D('id'));if(d){var go=function(){startSession(d);};if(SESS)ask('Hai già un allenamento in corso. Vuoi sostituirlo?',go,'Sostituisci');else go();}}
  else if(a==='cust'){V.sheet={t:'cust'};render();}
  else if(a==='ctime'){V.cust.time=+D('v');render();}
  else if(a==='cpre'){var p=PRESETS.filter(function(x){return x[0]===D('v');})[0];V.cust.preset=p[0];V.cust.muscles=p[2].slice();render();}
  else if(a==='cclear'){V.cust.preset='custom';V.cust.muscles=[];render();}
  else if(a==='mus'){var m=D('m'),i=V.cust.muscles.indexOf(m);if(i>=0)V.cust.muscles.splice(i,1);else V.cust.muscles.push(m);V.cust.preset='custom';render();}
- else if(a==='cgo'){var l=buildCustom(V.cust.time,V.cust.muscles);if(l.length){if(SESS&&!confirm('Hai già un allenamento in corso. Vuoi sostituirlo?'))return;startSession(null,l,'Personalizzato · '+V.cust.time+' min');}}
+ else if(a==='cgo'){var l=buildCustom(V.cust.time,V.cust.muscles);if(l.length){var go2=function(){startSession(null,l,'Personalizzato · '+V.cust.time+' min');};if(SESS)ask('Hai già un allenamento in corso. Vuoi sostituirlo?',go2,'Sostituisci');else go2();}}
  else if(a==='mtog')el.classList.toggle('on');
  else if(a==='exedit'){V.sheet={t:'ex',d:D('d'),id:D('id')||null};render();}
  else if(a==='exsave'){
@@ -506,7 +510,7 @@ document.addEventListener('click',function(ev){
   else{o.id=uid();dd.exercises.push(o);}
   save();closeSheet();
  }
- else if(a==='exdel'){if(confirm('Eliminare questo esercizio dalla scheda?')){var d2=dayById(V.sheet.d);d2.exercises=d2.exercises.filter(function(q){return q.id!==V.sheet.id;});save();closeSheet();}}
+ else if(a==='exdel'){var xd=V.sheet.d,xi=V.sheet.id;ask('Eliminare questo esercizio dalla scheda?',function(){var d2=dayById(xd);d2.exercises=d2.exercises.filter(function(q){return q.id!==xi;});save();closeSheet();},'Elimina');}
  else if(a==='dayedit'){V.sheet={t:'day',id:D('id')||null};render();}
  else if(a==='daysave'){
   var t=val('dt');if(!t){document.getElementById('dt').focus();return;}
@@ -515,9 +519,9 @@ document.addEventListener('click',function(ev){
   else{o2.id=uid();o2.cardio='';o2.exercises=[];S.plan.days.push(o2);V.day=o2.id;}
   save();closeSheet();
  }
- else if(a==='daydel'){if(confirm('Eliminare questo giorno e i suoi esercizi? Lo storico resta.')){S.plan.days=S.plan.days.filter(function(q){return q.id!==V.sheet.id;});V.day='all';save();closeSheet();}}
+ else if(a==='daydel'){var di=V.sheet.id;ask('Eliminare questo giorno e i suoi esercizi? Lo storico resta.',function(){S.plan.days=S.plan.days.filter(function(q){return q.id!==di;});V.day='all';save();closeSheet();},'Elimina');}
  else if(a==='hist'){V.sheet={t:'hist'};render();}
- else if(a==='logdel'){if(confirm('Eliminare questo allenamento dallo storico?')){S.logs=S.logs.filter(function(q){return q.id!==D('id');});save();render();}}
+ else if(a==='logdel'){var li=D('id');ask('Eliminare questo allenamento dallo storico?',function(){S.logs=S.logs.filter(function(q){return q.id!==li;});save();render();},'Elimina');}
  else if(a==='range'){V.range=D('v');V.off=0;V.bar=-1;render();}
  else if(a==='off'){var n=V.off+(+D('v'));if(n<=0){V.off=n;V.bar=-1;render();}}
  else if(a==='bar'){var i2=+D('i');V.bar=V.bar===i2?-1:i2;render();}
@@ -539,12 +543,12 @@ document.addEventListener('click',function(ev){
  else if(a==='rplus'||a==='rmin'){if(SESS.rest){SESS.rest.end+=(a==='rplus'?15000:-15000);SESS.rest.total=Math.max(SESS.rest.total,(SESS.rest.end-Date.now())/1000);saveSess();tick();}}
  else if(a==='rskip'){SESS.rest=null;saveSess();render();}
  else if(a==='sfin'){finishSession();}
- else if(a==='sexit'){if(confirm('Uscire dall\'allenamento? Le serie non salvate andranno perse.')){SESS=null;saveSess();render();}}
+ else if(a==='sexit'){ask('Uscire dall\'allenamento? Le serie non salvate andranno perse.',function(){SESS=null;saveSess();render();},'Esci');}
  else if(a==='export'){
   var blob=new Blob([JSON.stringify({kind:'palestra-backup',version:1,data:S})],{type:'application/json'}),u=URL.createObjectURL(blob),lk=document.createElement('a');
   lk.href=u;lk.download='palestra-'+ymd(new Date())+'.json';document.body.appendChild(lk);lk.click();lk.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);
  }
- else if(a==='reset'){if(confirm('Cancellare scheda, storico e impostazioni? Non si può annullare.')&&confirm('Sicuro?')){S={name:'',goal:0,plan:starter(),logs:[],weights:[],v:1};SESS=null;saveSess();save();V.day='all';V.tab='home';render();}}
+ else if(a==='reset'){ask('Cancellare scheda, storico e impostazioni? Non si può annullare.',function(){S={name:'',goal:0,plan:starter(),logs:[],weights:[],v:1};SESS=null;saveSess();save();V.day='all';V.tab='home';render();},'Cancella tutto');}
 });
 document.addEventListener('input',function(ev){
  var el=ev.target;
@@ -560,9 +564,8 @@ document.addEventListener('change',function(ev){
   var f=el.files&&el.files[0];el.value='';if(!f)return;
   var r=new FileReader();r.onload=function(){
    try{var j=JSON.parse(r.result);if(j.kind!=='palestra-backup'||!j.data||!j.data.plan||!j.data.logs)throw 0;
-    if(!confirm('Sostituire i dati attuali con la copia ('+j.data.logs.length+' allenamenti)?'))return;
-    S=j.data;S.weights=S.weights||[];save();V.day='all';render();
-   }catch(e){alert('Questo file non è una copia di Palestra.');}
+    ask('Sostituire i dati attuali con la copia ('+j.data.logs.length+' allenamenti)?',function(){S=j.data;S.weights=S.weights||[];save();V.day='all';render();},'Ripristina');
+   }catch(e){ask('Questo file non è una copia di Palestra.',function(){},'Ok');}
   };r.readAsText(f);
  }
 });

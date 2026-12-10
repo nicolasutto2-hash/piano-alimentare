@@ -148,3 +148,4 @@ details summary::-webkit-details-marker{display:none}
 .v2{font-size:26px;font-weight:800;margin-top:4px}
 .mrow{display:grid;grid-template-columns:96px 1fr 28px;align-items:center;gap:10px;margin-top:12px;font-size:14px}
 .mbar{height:8px;border-radius:4px;background:#26262a;overflow:hidden}.mbar i{display:block;height:100%;background:var(--lime);border-radius:4px}
+.dlg{z-index:90;align-items:center;padding:24px}.dbox{background:#1b1b1e;border:1px solid var(--line);border-radius:22px;padding:22px;width:100%;max-width:340px;font-size:16px}.dbox .btn{padding:13px}
