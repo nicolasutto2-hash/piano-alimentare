@@ -61,10 +61,10 @@ window.muscleBlock = function(name){
     (o.sec.length?'<p class="small" style="margin:4px 0 0"><span class="mbdot s"></span><b>Di supporto:</b> '+nm(o.sec)+'</p>':'')+'</div>';
 };
 // cerchietto piccolo accanto al nome, come nelle app di allenamento
-const CROP = {chest:['f',100,98,100],abs:['f',100,128,92],shoulders:['f',100,92,132],biceps:['f',100,122,136],triceps:['b',100,122,136],lats:['b',100,110,112],back:['b',100,98,100],lowback:['b',100,150,96],glutes:['b',100,190,100],quads:['f',100,232,104],hamstrings:['b',100,238,104],calves:['b',100,318,104]};
+const CROP = {chest:['f',100,98,100],abs:['f',100,128,92],shoulders:['f',136,86,76],biceps:['f',150,134,68],triceps:['b',150,134,68],lats:['b',100,110,112],back:['b',100,98,100],lowback:['b',100,150,96],glutes:['b',100,190,100],quads:['f',100,232,104],hamstrings:['b',100,238,104],calves:['b',100,318,104]};
 window.muscleBadge = function(name){
   const o = lists(name); if(!o) return '';
-  const p = o.main[0], c = (o.k==='reardelt') ? ['b',100,92,132] : CROP[p] || ['f',100,100,100], s = c[3];
+  const p = o.main[0], c = (o.k==='reardelt') ? ['b',136,86,76] : CROP[p] || ['f',100,100,100], s = c[3];
   return '<span class="mbadge" aria-hidden="true"><svg viewBox="'+(c[1]-s/2)+' '+(c[2]-s/2)+' '+s+' '+s+'">'+fig(c[0],o.main,o.sec)+'</svg></span>';
 };
 
