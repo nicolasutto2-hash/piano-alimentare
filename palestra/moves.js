@@ -154,6 +154,15 @@ mv('abduct',{
   ms:["Schiena appoggiata, ginocchia sui cuscini.","Apri le gambe in modo fluido e fermati un attimo.","Richiudi piano, senza far battere i pesi."],
   ds:["Gambe più larghe delle spalle, punte in fuori, manubrio tra le mani.","Scendi con la schiena dritta, ginocchia nella direzione dei piedi.","Spingi sui piedi per tornare su."]});
 
+mv('adduct',{
+  m:{v:'f',fl:118,p:[{hy:76,ua:268,fa:272,th:326,sh:270},{hy:76,ua:268,fa:272,th:287,sh:270}],
+     eq:(j,i,fl,top)=> top ? rc(j.Kr[0]-1,j.Kr[1]-10,6,20,'q',3)+rc(j.Kl[0]-5,j.Kl[1]-10,6,20,'q',3) : rc(84,j.H[1]+4,32,6,'f',3)},
+  d:{v:'f',fl:118,p:[{hy:60,ua:272,fa:275,th:296,sh:263},{hy:74,ua:272,fa:275,th:336,sh:270}],
+     eq:(j,i,fl,top)=> top ? dbl([100,(j.Wr[1]+j.Wl[1])/2+3]) : ''},
+  name:'Squat sumo con manubrio',
+  ms:["Schiena appoggiata, cuscini all'interno delle ginocchia.","Chiudi le gambe in modo fluido e fermati un attimo.","Riapri piano, senza far battere i pesi."],
+  ds:["Gambe più larghe delle spalle, punte in fuori, manubrio tra le mani.","Scendi con la schiena dritta, ginocchia nella direzione dei piedi.","Spingi sui piedi per tornare su."]});
+
 mv('calf',{
   m:{v:'s',fl:116,p:[{h:[95,80],t:95,ua:290,fa:330,th:0,sh:-90,ft:15},{h:[95,74],t:95,ua:290,fa:330,th:0,sh:-90,ft:-48}],
      eq:(j,i,fl,top)=> top ? rc(j.K[0]-9,j.K[1]-10,18,7,'q',3) : seat(j)+bpad(j)},
@@ -225,6 +234,7 @@ function moveOf(name){
   if(/leg ext/.test(t)) return 'legext';
   if(/leg curl|femoral|rumeno|stacco/.test(t)) return 'legcurl';
   if(/glute|gluteo|hip thrust/.test(t)) return 'glute';
+  if(/adduct/.test(t)) return 'adduct';
   if(/abduct/.test(t)) return 'abduct';
   if(/lat machine|pulldown|lat pull/.test(t)) return 'lat';
   if(/low row/.test(t)) return 'lowrow';

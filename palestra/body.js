@@ -7,7 +7,7 @@ const MUS = {
   chest:{m:['chest'],s:['shoulders','triceps']}, incline:{m:['chest'],s:['shoulders','triceps']}, fly:{m:['chest'],s:['shoulders']},
   lateral:{m:['shoulders'],s:[]}, pushdown:{m:['triceps'],s:[]}, triext:{m:['triceps'],s:[]},
   legpress:{m:['quads','glutes'],s:['hamstrings','calves']}, legext:{m:['quads'],s:[]}, legcurl:{m:['hamstrings'],s:['calves']},
-  glute:{m:['glutes'],s:['hamstrings']}, abduct:{m:['glutes'],s:[]}, calf:{m:['calves'],s:[]},
+  glute:{m:['glutes'],s:['hamstrings']}, abduct:{m:['glutes'],s:[]}, adduct:{m:['quads'],s:['glutes']}, calf:{m:['calves'],s:[]},
   lat:{m:['lats'],s:['biceps','back']}, lowrow:{m:['back','lats'],s:['biceps','shoulders']}, csrow:{m:['back'],s:['lats','biceps']},
   reardelt:{m:['shoulders'],s:['back']}, curl:{m:['biceps'],s:[]}, crunch:{m:['abs'],s:[]}
 };
