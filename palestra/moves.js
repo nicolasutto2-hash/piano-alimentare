@@ -223,7 +223,7 @@ function moveOf(name){
   if(/hack/.test(t)) return 'legpress';
   if(/leg press|pressa/.test(t)) return 'legpress';
   if(/leg ext/.test(t)) return 'legext';
-  if(/leg curl|femoral/.test(t)) return 'legcurl';
+  if(/leg curl|femoral|rumeno|stacco/.test(t)) return 'legcurl';
   if(/glute|gluteo|hip thrust/.test(t)) return 'glute';
   if(/abduct/.test(t)) return 'abduct';
   if(/lat machine|pulldown|lat pull/.test(t)) return 'lat';
