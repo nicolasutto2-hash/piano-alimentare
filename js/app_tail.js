@@ -29,6 +29,7 @@ function sheetBody(){
     return `<div class="row between"><h2>${esc(ex.name)}</h2><button class="btn sm" data-act="closeadd">Chiudi</button></div>
       ${ex.note?`<p class="small" style="margin:10px 0 0">${esc(ex.note)}</p>`:''}
       ${img?`<img src="${img}" alt="Foto di ${esc(ex.name)}" style="width:100%;border-radius:20px;margin:14px 0;display:block">`:`<p class="muted" style="margin:12px 0">Nessuna foto. Scatta o scegli una foto del macchinario in palestra: ti aiuta a riconoscerlo la volta dopo.</p>`}
+      ${muscleBlock(ex.name)}
       ${moveBlock(ex.name, SH.mv)}
       <div class="stack"><button class="btn pri" data-act="expick">${img?'Cambia foto':'Aggiungi foto'}</button><input id="exfile" type="file" accept="image/*" hidden>
       ${img?`<button class="btn" data-act="exrm">Rimuovi foto</button>`:''}

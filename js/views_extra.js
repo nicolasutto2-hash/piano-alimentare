@@ -40,7 +40,7 @@ function viewAllenaMgmt(){
     for(const e of exs){
       const ls = lastSession(e.id), tdy = setsToday(e.id), img = S.exImg[e.id], pr = progression(e);
       h += `<div class="entry" style="align-items:flex-start"><button class="exth" data-act="exview" data-id="${e.id}" data-di="${di}" aria-label="Foto e video di ${esc(e.name)}">${img?`<img src="${img}" alt="Foto di ${esc(e.name)}">`:ICON.cam}</button>
-        <div class="grow"><div style="font-weight:600">${esc(e.name)}</div>
+        <div class="grow"><div style="font-weight:600;display:flex;align-items:center;gap:8px;justify-content:space-between"><span>${esc(e.name)}</span>${muscleBadge(e.name)}</div>
         <div class="small muted num">${e.sets} × ${esc(e.reps)}${e.rest?' · rec. '+esc(e.rest):''}${ls?' · Ultima volta: '+ls.sets.map(x=>x.kg+' kg × '+x.reps).join(', '):''}</div>
         ${tdy.length?`<div class="small done num">Oggi: ${tdy.map(x=>x.kg+' kg × '+x.reps).join(', ')}</div>`:''}
         ${pr?`<div class="small ${pr.up?'done':'muted'}">${pr.text}</div>`:''}
@@ -98,7 +98,7 @@ function viewAllena(){
       const img = S.exImg[e.id], tdy = setsToday(e.id), ls = lastSession(e.id), pr = progression(e), full = done[i]>=e.sets, open = e.id===openId;
       const chips = Array.from({length:e.sets},(_,k)=> tdy[k] ? `<span class="wk-set on num">${tdy[k].kg}×${tdy[k].reps}</span>` : `<span class="wk-set ${k===tdy.length&&open?'next':''} num">${k+1}</span>`).join('');
       h += `<section class="card wk-ex ${full?'full':''}"><div class="wk-top" data-act="wopen" data-id="${e.id}"><button class="exth" data-act="exview" data-id="${e.id}" data-di="${di}" aria-label="Foto di ${esc(e.name)}">${img?`<img src="${img}" alt="">`:ICON.cam}</button>
-        <div class="grow"><div style="font-weight:700">${esc(e.name)}</div><div class="small muted num">${e.sets} × ${esc(e.reps)}${e.rest?' · rec. '+esc(e.rest):''}</div></div>${full?'<span class="pill">Fatto</span>':''}</div>
+        <div class="grow"><div style="font-weight:700">${esc(e.name)}</div><div class="small muted num">${e.sets} × ${esc(e.reps)}${e.rest?' · rec. '+esc(e.rest):''}</div></div>${full?'<span class="pill">Fatto</span>':''}${muscleBadge(e.name)}</div>
         <div class="wk-sets">${chips}</div>`;
       if(open){
         const k = tdy.length, prevSame = ls && (ls.sets[k]||ls.sets[ls.sets.length-1]), lastT = tdy.length ? tdy[tdy.length-1] : null;

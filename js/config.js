@@ -4,7 +4,7 @@
 // I prezzi servono solo per la stima di spesa mostrata nell'app (dollari per milione di token).
 window.CONFIG = {
   proxyUrl: '',
-  appVersion: '2026-12-10.1',
+  appVersion: '2026-12-10.2',
   model: 'claude-haiku-5-5',
   priceIn: 0.10,
   priceOut: 0.50,
