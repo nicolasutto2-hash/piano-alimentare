@@ -48,29 +48,43 @@ function fmtW(n){return (Math.round(num(n)*100)/100).toLocaleString('it-IT');}
 function firstNum(s,d){var m=/\d+/.exec(String(s));return m?m[0]:(d||'');}
 
 /* ---------- dati ---------- */
-function ex(name,sets,reps,rest,muscles,note){return {id:uid(),name:name,sets:sets,reps:reps,rest:rest,muscles:muscles,note:note||''};}
+function ex(name,sets,reps,rest,muscles,alt,tips){return {id:uid(),name:name,sets:sets,reps:reps,rest:rest,muscles:muscles,alt:alt||'',tips:tips||[],note:''};}
 function starter(){
  return {days:[
-  {id:uid(),weekday:0,short:'A',title:'Petto, spalle e tricipiti',warm:'5 min di cyclette o corda, mobilità di spalle e polsi, poi 2 serie leggere di panca (15 e 8 ripetizioni) prima di caricare.',cardio:'',exercises:[
-   ex('Panca piana',4,'8-10',120,['chest','triceps','shoulders']),ex('Panca inclinata manubri',4,'10',90,['chest','shoulders']),
-   ex('Croci ai cavi',3,'12',60,['chest']),ex('Lento avanti manubri',4,'8-10',90,['shoulders','triceps']),
-   ex('Alzate laterali',4,'12-15',45,['shoulders']),ex('Pushdown ai cavi',4,'12',60,['triceps']),
-   ex('French press',3,'10-12',75,['triceps']),ex('Estensioni sopra la testa',3,'12',60,['triceps'])]},
-  {id:uid(),weekday:2,short:'B',title:'Schiena e bicipiti',warm:'5 min di vogatore, mobilità delle scapole con elastico, poi 2 serie leggere di lat machine.',cardio:'',exercises:[
-   ex('Lat machine',4,'8-10',120,['lats','biceps']),ex('Rematore con bilanciere',4,'8-10',120,['back','lats','biceps']),
-   ex('Pulley presa stretta',3,'10-12',90,['back','lats']),ex('Rematore al cavo',3,'12',75,['back','biceps']),
-   ex('Pullover',3,'12',60,['lats','chest']),ex('Face pull',3,'15',45,['shoulders','back']),
-   ex('Curl con bilanciere',4,'8-10',75,['biceps']),ex('Curl a martello',3,'10-12',60,['biceps']),ex('Curl ai cavi',3,'12',45,['biceps'])]},
-  {id:uid(),weekday:4,short:'C',title:'Gambe e glutei',warm:'5-8 min di bici, mobilità di anche e caviglie, poi squat a corpo libero e 2 serie leggere di squat col bilanciere.',cardio:'',exercises:[
-   ex('Squat',4,'8',120,['quads','glutes']),ex('Stacco rumeno',4,'8-10',120,['hamstrings','glutes','lowback']),
-   ex('Leg press',4,'10-12',90,['quads','glutes']),ex('Affondi',3,'10',75,['quads','glutes']),
-   ex('Leg extension',3,'12-15',60,['quads']),ex('Leg curl',4,'12',60,['hamstrings']),
-   ex('Hip thrust',3,'10-12',90,['glutes']),ex('Calf in piedi',4,'15',45,['calves']),ex('Crunch ai cavi',3,'15',45,['abs'])]}
- ],seed:2};
+  {id:uid(),weekday:0,short:'A',title:"Petto, spalle e tricipiti",warm:"5-8 minuti di cyclette o camminata veloce, mobilità di spalle e polsi, poi 1-2 serie leggere (15 ripetizioni) di chest press.",cardio:'',exercises:[
+   ex("Chest press (macchina)",4,"8-10",120,['chest','triceps','shoulders'],"Panca piana con manubri",["Regola il sedile: le maniglie devono stare all'altezza del petto, a metà sterno.","Scapole indietro e in basso, schiena appoggiata: spingi senza alzare le spalle verso le orecchie.","Scendi in 2-3 secondi, spingi con decisione e non bloccare i gomiti in alto."]),
+   ex("Chest press inclinata (macchina)",4,"10-12",75,['chest','shoulders'],"Panca inclinata con manubri",["Inclinazione moderata (circa 30°): più alta lavora soprattutto le spalle.","Gomiti a circa 45° dal busto, non aperti a 90°.","Porta le mani all'altezza della parte alta del petto e senti lo stiramento in basso."]),
+   ex("Pec fly (macchina)",3,"12-15",60,['chest'],"Croci ai cavi",["Gomiti leggermente flessi e fissi: è un abbraccio, non una spinta.","Fermati quando senti lo stiramento del petto, senza portare le braccia dietro le spalle.","Porta le mani davanti a te e contrai il petto per un secondo."]),
+   ex("Shoulder press (macchina)",4,"8-10",120,['shoulders','triceps'],"Lento avanti con manubri",["Regola il sedile: le maniglie partono all'altezza delle spalle.","Addome contratto e schiena appoggiata, senza inarcare i lombari.","Spingi in alto senza bloccare i gomiti e scendi controllando fino a circa 90°."]),
+   ex("Alzate laterali (macchina)",4,"12-15",45,['shoulders'],"Alzate laterali con manubri",["Guida con i gomiti, non con le mani: portali in alto e verso l'esterno.","Fermati all'altezza delle spalle, mai sopra.","Peso leggero e ritmo lento: niente slancio col busto."]),
+   ex("Triceps extension (macchina)",4,"10-12",60,['triceps'],"French press con manubrio",["Gomiti fermi e vicini al corpo: si muovono solo gli avambracci.","Estendi quasi del tutto e contrai il tricipite per un secondo.","Ritorno lento di 2-3 secondi, senza rimbalzi."]),
+   ex("Pushdown ai cavi",3,"12",60,['triceps'],"Kickback con manubrio",["Busto leggermente inclinato in avanti e gomiti attaccati ai fianchi.","Spingi verso il basso fino a distendere le braccia, senza muovere le spalle.","Risali controllando fino a gomiti a 90°."]),
+   ex("Dip assistite (macchina)",3,"8-10",90,['chest','triceps'],"Dip alle parallele",["Busto leggermente in avanti per lavorare di più il petto, dritto per il tricipite.","Scendi fino a gomiti a 90° senza far cadere le spalle in avanti.","Spingi senza bloccare i gomiti in alto."])]},
+  {id:uid(),weekday:2,short:'B',title:"Schiena e bicipiti",warm:"5-8 minuti di vogatore o cyclette, mobilità delle scapole con elastico, poi 2 serie leggere di lat machine.",cardio:'',exercises:[
+   ex("Lat machine",4,"8-10",120,['lats','biceps'],"Trazioni alla sbarra",["Presa poco più larga delle spalle, petto in fuori e scapole verso il basso.","Tira portando i gomiti verso i fianchi, fino alla parte alta del petto.","Risali piano fino a braccia quasi distese, senza dondolare col busto."]),
+   ex("Low row (macchina)",4,"10",90,['back','biceps'],"Rematore con bilanciere",["Schiena sempre neutra, mai curva; petto in fuori.","Tira i gomiti indietro e stringi le scapole per un secondo.","Pensa a portare i gomiti dietro, non a tirare con le braccia."]),
+   ex("Rematore a petto appoggiato (macchina)",3,"12",75,['back','lats'],"Rematore con manubri su panca inclinata",["Petto ben appoggiato: così lavora tutta la schiena e non i lombari.","Gomiti più larghi per la parte alta della schiena, più vicini al corpo per i dorsali.","Scapole che si avvicinano a fine movimento, ritorno controllato."]),
+   ex("Pulley presa stretta",3,"10-12",75,['lats','back'],"Rematore a un braccio con manubrio",["Busto fermo e leggermente inclinato: non usare lo slancio.","Tira verso l'addome portando i gomiti vicino ai fianchi.","Allunga bene le braccia in avanti a ogni ripetizione."]),
+   ex("Pullover (macchina)",3,"12",60,['lats'],"Pullover con manubrio",["Braccia quasi tese, gomiti appena flessi.","Il movimento parte dalle spalle: senti i dorsali, non i tricipiti.","Stiramento completo in alto, schiena neutra."]),
+   ex("Rear delt (pec deck inverso)",3,"12-15",45,['shoulders','back'],"Alzate posteriori con manubri",["Petto appoggiato, braccia all'altezza delle spalle.","Apri portando i gomiti indietro, non le mani.","Peso leggero: è un muscolo piccolo, niente slanci."]),
+   ex("Preacher curl (macchina)",4,"10-12",75,['biceps'],"Curl con bilanciere EZ",["Ascelle appoggiate al cuscino, spalle basse.","Sali senza staccare i gomiti e contrai in alto.","Scendi in 3 secondi fino quasi alla distensione completa."]),
+   ex("Biceps curl ai cavi",3,"12",45,['biceps'],"Curl a martello con manubri",["Gomiti fermi ai fianchi, polsi in linea con gli avambracci.","Niente dondolio col busto.","Controlla la discesa senza abbandonare il peso."]),
+   ex("Lombari (macchina)",3,"12",60,['lowback','glutes'],"Iperestensioni",["Movimento corto e controllato: non iperestendere in alto.","Contrai glutei e lombari risalendo, schiena neutra.","Peso moderato e ripetizioni lente."])]},
+  {id:uid(),weekday:4,short:'C',title:"Gambe e glutei",warm:"5-8 minuti di bici, mobilità di anche e caviglie, poi 2 serie leggere di leg press.",cardio:'',exercises:[
+   ex("Leg press",5,"10-12",120,['quads','glutes'],"Squat con bilanciere",["Piedi alla larghezza delle spalle, schiena e bacino appoggiati.","Scendi fino a circa 90° di ginocchio senza staccare il bacino.","Spingi dai talloni, ginocchia in linea con i piedi, senza bloccarle in alto."]),
+   ex("Hack squat (macchina)",4,"10",90,['quads','glutes'],"Squat goblet con manubrio",["Piedi alla larghezza delle spalle, schiena appoggiata.","Scendi controllando, con le ginocchia in linea con le punte dei piedi.","Spingi dal centro del piede, senza rimbalzare in basso."]),
+   ex("Leg extension",4,"12-15",60,['quads'],"Squat bulgaro",["Regola lo schienale: le ginocchia stanno in linea con l'asse della macchina.","Estendi con forza e contrai il quadricipite per un secondo.","Scendi piano, senza far battere i pesi."]),
+   ex("Leg curl seduto",4,"12",75,['hamstrings'],"Stacco rumeno con manubri",["Il cuscino sta appena sopra la caviglia, ginocchia allineate.","Fletti portando i talloni verso i glutei e contrai.","Ritorno in 2-3 secondi, bacino sempre fermo."]),
+   ex("Glute (macchina)",3,"10-12",90,['glutes'],"Hip thrust con bilanciere",["Spingi con i talloni, mento leggermente verso il petto.","Contrai i glutei in alto per un secondo senza inarcare la schiena.","Ginocchia in linea con i piedi, ritorno controllato."]),
+   ex("Abductor (macchina)",3,"15",60,['glutes'],"Abduzioni con elastico",["Schiena appoggiata; con il busto un po' in avanti lavorano di più i glutei.","Apri in modo fluido e fermati un attimo con le gambe aperte.","Ritorno lento, senza far sbattere i pesi."]),
+   ex("Calf (macchina)",4,"15",45,['calves'],"Calf in piedi con manubri su un gradino",["Stiramento completo in basso, salita fino sulle punte.","Pausa di un secondo in alto e in basso.","Movimento lento, niente rimbalzi."]),
+   ex("Total abdominal (macchina)",3,"15",45,['abs'],"Crunch ai cavi",["Fletti il busto portando le costole verso il bacino: non tirare con le braccia.","Espira mentre contrai l'addome.","Ritorno controllato senza staccare la schiena bassa."])]}
+ ],seed:3};
 }
 function oldStarter(p){var d=p.days;return !p.seed&&d.length===3&&d[0].title==='Push'&&d[1].title==='Pull'&&d[2].title==='Gambe';}
+starter().days.forEach(function(d){d.exercises.forEach(function(e){EXLIB.unshift([e.name,e.muscles,e.alt,e.tips]);if(e.alt)EXLIB.push([e.alt,e.muscles]);});});
 var S=load();
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.plan&&s.logs){s.weights=s.weights||[];if(oldStarter(s.plan))s.plan=starter();return s;}}catch(e){}return {name:'',goal:0,plan:starter(),logs:[],weights:[],v:1};}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.plan&&s.logs){s.weights=s.weights||[];if(oldStarter(s.plan)||s.plan.seed===2)s.plan=starter();return s;}}catch(e){}return {name:'',goal:0,plan:starter(),logs:[],weights:[],v:1};}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function loadSess(){try{return JSON.parse(localStorage.getItem(SKEY));}catch(e){return null;}}
 var SESS=loadSess();
@@ -160,21 +174,24 @@ function buildCustom(time,muscles){
   if(p)tryAdd(p);
  });
  pool.forEach(function(p){if(chosen.indexOf(p)<0)tryAdd(p);});
- return chosen.map(function(p){var e=p.e;return {id:uid(),name:e.name,sets:Math.min(e.sets,cap),reps:e.reps,rest:e.rest,muscles:e.muscles,note:e.note};});
+ return chosen.map(function(p){var e=p.e;return {id:uid(),name:e.name,sets:Math.min(e.sets,cap),reps:e.reps,rest:e.rest,muscles:e.muscles,alt:e.alt||'',tips:e.tips||[],note:e.note};});
 }
 
 /* ---------- sessione ---------- */
+function mkVariant(name,reps,nsets){
+ var sg=sugg(name,reps,nsets),l=sg&&sg.last,sets=[];
+ for(var i=0;i<nsets;i++){
+  var ls=l&&l.sets[Math.min(i,l.sets.length-1)],up=sg&&sg.up;
+  sets.push({kg:up?String(sg.kg):(ls?String(ls.kg):''),reps:up?String(sg.reps):(ls?String(ls.reps):firstNum(reps)),done:false,ph:ls?String(ls.kg):''});
+ }
+ return {sets:sets,best:bestE1(name),last:l?l.sets.map(function(x){return fmtW(x.kg)+'×'+x.reps;}).join(' · '):'',up:sg&&sg.up?sg.kg:0};
+}
 function startSession(day,exs,name){
  var list=exs||day.exercises;
  SESS={start:Date.now(),dayId:day?day.id:'custom',name:name||(day?day.title:'Allenamento'),warm:day&&!exs?day.warm:'',cardio:day&&!exs?day.cardio:'',rest:null,
   exs:list.map(function(e){
-   var sg=sugg(e.name,e.reps,e.sets),l=sg&&sg.last,sets=[];
-   for(var i=0;i<e.sets;i++){
-    var ls=l&&l.sets[Math.min(i,l.sets.length-1)],up=sg&&sg.up;
-    sets.push({kg:up?String(sg.kg):(ls?String(ls.kg):''),reps:up?String(sg.reps):(ls?String(ls.reps):firstNum(e.reps)),done:false,ph:ls?String(ls.kg):''});
-   }
-   return {name:e.name,rest:e.rest,target:e.sets+' × '+e.reps,note:e.note,muscles:e.muscles,sets:sets,best:bestE1(e.name),
-    last:l?l.sets.map(function(x){return fmtW(x.kg)+'×'+x.reps;}).join(' · '):'',up:sg&&sg.up?sg.kg:0};
+   var v=mkVariant(e.name,e.reps,e.sets);
+   return {name:e.name,main:e.name,alt:e.alt||'',tips:e.tips||[],reps:e.reps,nsets:e.sets,rest:e.rest,target:e.sets+' × '+e.reps,note:e.note,muscles:e.muscles,sets:v.sets,best:v.best,last:v.last,up:v.up};
   })};
  saveSess();V.sheet=null;render();
 }
@@ -240,7 +257,7 @@ function vPlan(){
  if(cur.warm)h+='<div class="card sm" style="margin-bottom:14px"><b>Riscaldamento</b><div class="mut" style="margin-top:4px">'+esc(cur.warm)+'</div></div>';
  h+='<div class="card" style="padding:4px 16px">'+(cur.exercises.length?cur.exercises.map(function(e){
   var l=lastOf(e.name),best=l?l.sets.reduce(function(a,s){return Math.max(a,s.kg);},0):0;
-  return '<button class="ex" data-a="exedit" data-d="'+cur.id+'" data-id="'+e.id+'"><div class="thumb">'+esc(e.name.charAt(0).toUpperCase())+'</div><div class="sp"><b>'+esc(e.name)+'</b><span class="mut sm">'+e.sets+' serie · '+esc(e.reps)+' rip · '+e.rest+'s rec</span></div><div class="r">'+(best?'<b class="lime">'+fmtW(best)+' kg</b><span class="mut">ultimo</span>':'<span class="mut">—</span>')+'</div></button>';
+  return '<button class="ex" data-a="exedit" data-d="'+cur.id+'" data-id="'+e.id+'"><div class="thumb">'+esc(e.name.charAt(0).toUpperCase())+'</div><div class="sp"><b>'+esc(e.name)+'</b><span class="mut sm">'+e.sets+' serie · '+esc(e.reps)+' rip · '+e.rest+'s rec</span>'+(e.alt?'<span class="altl">Alternativa: '+esc(e.alt)+'</span>':'')+'</div><div class="r">'+(best?'<b class="lime">'+fmtW(best)+' kg</b><span class="mut">ultimo</span>':'<span class="mut">—</span>')+'</div></button>';
  }).join(''):'<div class="empty">Nessun esercizio</div>')+'</div>';
  h+='<div style="height:14px"></div><button class="btn sec2" data-a="exedit" data-d="'+cur.id+'" data-id="">'+ic('plus')+'Aggiungi esercizio</button>';
  return h;
@@ -395,10 +412,10 @@ function vSheet(){
  }
  if(s.t==='ex'){
   var d=dayById(s.d),e=s.id?d.exercises.filter(function(x){return x.id===s.id;})[0]:null,l=e?lastOf(e.name):null;
-  e=e||{name:'',sets:3,reps:'10',rest:60,muscles:[],note:''};
-  var hb='<label class="f" style="margin-top:0">Nome</label><input class="t" id="xn" list="exlib" autocomplete="off" value="'+esc(e.name)+'" placeholder="Es. Panca piana"><datalist id="exlib">'+EXLIB.map(function(x){return '<option value="'+esc(x[0])+'">';}).join('')+'</datalist>'+
+  e=e||{name:'',sets:3,reps:'10',rest:60,muscles:[],note:'',alt:'',tips:[]};
+  var hb='<label class="f" style="margin-top:0">Nome</label><input class="t" id="xn" list="exlib" autocomplete="off" value="'+esc(e.name)+'" placeholder="Es. Chest press (macchina)"><label class="f">Alternativa (se manca l\'attrezzo)</label><input class="t" id="xa" list="exlib" autocomplete="off" value="'+esc(e.alt||'')+'" placeholder="Es. Panca piana con manubri"><datalist id="exlib">'+EXLIB.map(function(x){return '<option value="'+esc(x[0])+'">';}).join('')+'</datalist>'+
    '<div class="two"><div><label class="f">Serie</label><input class="t" id="xs" inputmode="numeric" value="'+e.sets+'"></div><div><label class="f">Ripetizioni</label><input class="t" id="xr" value="'+esc(e.reps)+'"></div><div><label class="f">Recupero (s)</label><input class="t" id="xp" inputmode="numeric" value="'+e.rest+'"></div></div>'+
-   '<label class="f">Muscoli</label><div id="xm">'+mchips(e.muscles)+'</div><label class="f">Note</label><textarea class="t" id="xo" rows="2" placeholder="Regolazioni macchina, tecnica…">'+esc(e.note)+'</textarea>';
+   '<label class="f">Muscoli</label><div id="xm">'+mchips(e.muscles)+'</div><label class="f">Come eseguirlo (un consiglio per riga)</label><textarea class="t" id="xt" rows="5">'+esc((e.tips||[]).join('\n'))+'</textarea><label class="f">Note</label><textarea class="t" id="xo" rows="2" placeholder="Regolazioni macchina, tecnica…">'+esc(e.note)+'</textarea>';
   if(l){hb+='<div class="card" style="margin-top:16px"><b>Ultima volta</b><div class="mut sm" style="margin:4px 0 8px">'+l.sets.map(function(x){return fmtW(x.kg)+'×'+x.reps;}).join(' · ')+'</div>';
    var pts=[];S.logs.forEach(function(lg){var b=0;lg.exs.forEach(function(q){if(q.name===e.name)q.sets.forEach(function(x){if(!x.w)b=Math.max(b,e1rm(x.kg,x.reps));});});if(b)pts.push({l:parse(lg.date).getDate()+' '+MESI[parse(lg.date).getMonth()],v:Math.round(b*10)/10});});
    if(pts.length>1)hb+='<div class="mut sm">Forza stimata (1RM)</div>'+lineChart(pts.slice(-12),'kg');
@@ -433,9 +450,11 @@ function vSess(){
  var s=SESS;if(!s)return '';
  var done=0,tot=0;s.exs.forEach(function(e){e.sets.forEach(function(x){tot++;if(x.done)done++;});});
  var h='<div class="sess"><div class="hd"><button class="ibtn" aria-label="Esci" data-a="sexit">'+ic('plus').replace('<svg class="i"','<svg style="transform:rotate(45deg)" class="i"')+'</button><div class="sp"><h2>'+esc(s.name)+'</h2><div class="mut sm">'+done+' / '+tot+' serie</div></div><div class="timer num" id="stime">'+fmtT((Date.now()-s.start)/1000)+'</div></div><div class="bd" data-keep="sess">';
- if(s.warm||s.cardio)h+='<details class="card" style="margin-bottom:12px"><summary>Riscaldamento <span class="mut sm" style="font-weight:400">· tocca per aprire</span></summary><p class="mut sm" style="margin-top:8px">'+esc(s.warm)+(s.cardio?'<br>'+esc(s.cardio):'')+'</p></details>';
+ if(s.warm||s.cardio)h+='<details class="card" data-warm="1"'+(s.warmOpen?' open':'')+' style="margin-bottom:12px"><summary>Riscaldamento <span class="mut sm" style="font-weight:400">· tocca per aprire</span></summary><p class="mut sm" style="margin-top:8px">'+esc(s.warm)+(s.cardio?'<br>'+esc(s.cardio):'')+'</p></details>';
  s.exs.forEach(function(e,ei){
   h+='<div class="card" style="margin-bottom:12px"><div class="row"><div class="thumb">'+esc(e.name.charAt(0).toUpperCase())+'</div><div class="sp"><b>'+esc(e.name)+'</b><div class="mut sm">'+esc(e.target)+' · recupero '+e.rest+'s</div></div><button class="ibtn" aria-label="Calcolatore dischi" data-a="plates" data-e="'+ei+'" style="width:38px;height:38px;background:var(--card2)">'+ic('disc')+'</button></div>'+
+   (e.alt&&!e.sets.some(function(x){return x.done;})?'<button class="swap" data-a="valt" data-e="'+ei+'">⇄ '+(e.name===e.main?'Non disponibile? Usa: '+esc(e.alt):'Torna a: '+esc(e.main))+'</button>':'')+
+   (e.tips&&e.tips.length?'<details class="how" data-hi="'+ei+'"'+(e.how?' open':'')+'><summary>Come eseguirlo</summary><ul>'+e.tips.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></details>':'')+
    (e.last?'<div class="sm" style="margin-top:10px"><span class="mut">Ultima volta: '+esc(e.last)+'</span>'+(e.up?'<br><span class="lime">↑ Hai chiuso tutte le serie: oggi prova '+fmtW(e.up)+' kg</span>':'')+'</div>':'')+
    (e.note?'<div class="mut sm" style="margin-top:6px">'+esc(e.note)+'</div>':'')+
    '<div class="setrow h"><span>SET</span><span>KG</span><span>RIP</span><span></span></div>';
@@ -504,7 +523,7 @@ document.addEventListener('click',function(ev){
  else if(a==='exedit'){V.sheet={t:'ex',d:D('d'),id:D('id')||null};render();}
  else if(a==='exsave'){
   var dd=dayById(V.sheet.d),name=val('xn');if(!name){document.getElementById('xn').focus();return;}
-  var o={name:name,sets:Math.max(1,Math.min(12,parseInt(val('xs'),10)||3)),reps:val('xr')||'10',rest:Math.max(0,parseInt(val('xp'),10)||60),muscles:selMuscles('xm'),note:val('xo')};
+  var o={name:name,sets:Math.max(1,Math.min(12,parseInt(val('xs'),10)||3)),reps:val('xr')||'10',rest:Math.max(0,parseInt(val('xp'),10)||60),muscles:selMuscles('xm'),note:val('xo'),alt:val('xa'),tips:val('xt').split('\n').map(function(q){return q.trim();}).filter(Boolean)};
   if(V.sheet.id){var x=dd.exercises.filter(function(q){return q.id===V.sheet.id;})[0];Object.keys(o).forEach(function(k){x[k]=o[k];});}
   else{o.id=uid();dd.exercises.push(o);}
   save();closeSheet();
@@ -532,6 +551,7 @@ document.addEventListener('click',function(ev){
    if(!st.w&&xe.best>0){var bb=xe.best;xe.sets.forEach(function(o){if(o!==st&&o.done&&!o.w)bb=Math.max(bb,e1rm(o.kg,o.reps));});st.pr=e1rm(st.kg,st.reps)>bb+0.01;if(st.pr){try{navigator.vibrate&&navigator.vibrate(120);}catch(e){}}}
   }else st.pr=false;
   saveSess();render();}
+ else if(a==='valt'){var xv=SESS.exs[+D('e')];if(xv.sets.some(function(q){return q.done;}))return;var to=xv.name===xv.main?xv.alt:xv.main,vv=mkVariant(to,xv.reps,xv.nsets);xv.name=to;xv.sets=vv.sets;xv.last=vv.last;xv.up=vv.up;xv.best=vv.best;saveSess();render();}
  else if(a==='sw'){var sx=SESS.exs[+D('e')].sets[+D('s')];sx.w=!sx.w;if(sx.w)sx.pr=false;saveSess();render();}
  else if(a==='sadw'){var ew=SESS.exs[+D('e')],f1=ew.sets.filter(function(q){return !q.w;})[0],wk2=f1&&num(f1.kg)>0?String(Math.round(num(f1.kg)*0.5/2.5)*2.5):'';ew.sets.unshift({kg:wk2,reps:'8',done:false,ph:'',w:true});saveSess();render();}
  else if(a==='plates'){var ep=SESS.exs[+D('e')],fp=ep.sets.filter(function(q){return !q.w;})[0];V.sheet={t:'plates',kg:fp?fp.kg:''};render();}
@@ -549,6 +569,7 @@ document.addEventListener('click',function(ev){
  }
  else if(a==='reset'){ask('Cancellare scheda, storico e impostazioni? Non si può annullare.',function(){S={name:'',goal:0,plan:starter(),logs:[],weights:[],v:1};SESS=null;saveSess();save();V.day='';V.tab='home';render();},'Cancella tutto');}
 });
+document.addEventListener('toggle',function(ev){var el=ev.target;if(el.tagName==='DETAILS'&&el.hasAttribute('data-hi')&&SESS){SESS.exs[+el.getAttribute('data-hi')].how=el.open;saveSess();}else if(el.tagName==='DETAILS'&&el.hasAttribute('data-warm')&&SESS){SESS.warmOpen=el.open;saveSess();}},true);
 document.addEventListener('input',function(ev){
  var el=ev.target;
  if(el.hasAttribute&&el.hasAttribute('data-f')&&SESS){SESS.exs[+el.getAttribute('data-e')].sets[+el.getAttribute('data-s')][el.getAttribute('data-f')]=el.value;saveSess();}
@@ -558,7 +579,9 @@ document.addEventListener('input',function(ev){
 document.addEventListener('change',function(ev){
  var el=ev.target;
  if(el.id==='pgoal'){S.goal=+el.value;save();}
- else if(el.id==='xn'){var nm=el.value.trim().toLowerCase(),hit=EXLIB.filter(function(q){return q[0].toLowerCase()===nm;})[0];if(hit&&!selMuscles('xm').length){[].forEach.call(document.querySelectorAll('#xm .chip'),function(c){if(hit[1].indexOf(c.getAttribute('data-m'))>=0)c.classList.add('on');});}}
+ else if(el.id==='xn'){var nm=el.value.trim().toLowerCase(),hit=EXLIB.filter(function(q){return q[0].toLowerCase()===nm;})[0];if(hit&&hit[2]&&!val('xa'))document.getElementById('xa').value=hit[2];
+  if(hit&&hit[3]&&!val('xt'))document.getElementById('xt').value=hit[3].join('\n');
+  if(hit&&!selMuscles('xm').length){[].forEach.call(document.querySelectorAll('#xm .chip'),function(c){if(hit[1].indexOf(c.getAttribute('data-m'))>=0)c.classList.add('on');});}}
  else if(el.id==='pimp'){
   var f=el.files&&el.files[0];el.value='';if(!f)return;
   var r=new FileReader();r.onload=function(){

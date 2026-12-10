@@ -3,6 +3,7 @@
 App per telefono (si installa dalla schermata Home) per seguire la scheda in palestra:
 
 - **Home**: streak settimanale (settimane consecutive in cui raggiungi l'obiettivo), settimana con i giorni fatti, piano di oggi.
+- **Macchinari con alternativa**: ogni esercizio è pensato per le macchine e ha un sostituto (manubri, bilanciere, cavi) da scegliere in un tocco se l'attrezzo non c'è, più i consigli su come eseguirlo.
 - **Scheda**: di partenza lunedì petto/spalle/tricipiti, mercoledì schiena/bicipiti, venerdì gambe (ognuna da 60+ minuti). Giorni ed esercizi modificabili (serie, ripetizioni, recupero, muscoli, note).
 - **Allenamento**: kg e ripetizioni per ogni serie (precompilati dall'ultima volta), cronometro e recupero automatico.
 - **Personalizza** (tasto +): scegli durata e muscoli sulla figura del corpo e l'app compone l'allenamento dagli esercizi della scheda.
