@@ -216,3 +216,5 @@ details summary::-webkit-details-marker{display:none}
 .mbdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.mbdot.p{background:#b5e85a}.mbdot.s{background:#6f9a2e}
 
 .sh{grid-template-columns:auto 1fr auto;gap:12px}.sh>span{text-align:center;font-size:17px;line-height:1.25}
+
+.sc.wu{background:#3a2c10;color:#f5c542}.sc.wu.done{background:#f5c542;color:#1a1200}
