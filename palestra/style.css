@@ -2,7 +2,9 @@
   --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 var(--f);padding-top:env(safe-area-inset-top)}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 var(--f)}
+#app{position:fixed;top:env(safe-area-inset-top);left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none}
 body.lock{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -218,3 +220,14 @@ details summary::-webkit-details-marker{display:none}
 .sh{grid-template-columns:auto 1fr auto;gap:12px}.sh>span{text-align:center;font-size:17px;line-height:1.25}
 
 .sc.wu{background:#3a2c10;color:#f5c542}.sc.wu.done{background:#f5c542;color:#1a1200}
+
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two2>div{min-width:0}
+.two2 input.t{min-width:0;height:48px;box-sizing:border-box;text-align:left;-webkit-appearance:none;appearance:none}
+.cweeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cweeks .chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;font-size:20px;font-weight:800}
+.cweeks .chip small{font-size:10px;font-weight:600;color:var(--mut)}
+.cweeks .chip.on small{color:inherit}
+.stp .row{display:flex;align-items:center}
+.stp button{width:42px}
+.stp input{font-size:24px;padding:0}
