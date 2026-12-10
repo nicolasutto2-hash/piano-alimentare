@@ -215,3 +215,11 @@ input[type=date]{font:inherit;color:var(--fg);background:var(--surface2);border:
 .wk-spacer{height:150px}
 .wk-rest:not(.resting) .wk-time{font-size:1.4rem}
 .wk-warm.full{opacity:.7}
+/* disegni "Come si fa" */
+.mvfig{display:block;width:100%;height:auto;background:var(--surface2);border-radius:14px;color:var(--fg)}
+.mvfig .b{stroke:var(--fg)} .mvfig .b2{stroke:var(--muted);opacity:.65} .mvfig .b3{fill:var(--fg);opacity:.9} .mvfig .h{fill:var(--fg)}
+.mvfig .f{stroke:var(--muted);fill:var(--muted);opacity:.5} .mvfig .fp{stroke:var(--muted);fill:var(--muted);opacity:.75} .mvfig .fl{stroke:var(--muted);fill:none}
+.mvfig .q{stroke:var(--accent-ink);fill:var(--accent-ink)} .mvfig .qi{fill:var(--surface2);stroke:none}
+.mvgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.mvgrid figure{margin:0}.mvgrid figcaption{text-align:center;font-size:.8rem;color:var(--muted);margin-top:4px}
+.mvsteps{margin:0;padding-left:18px;display:grid;gap:4px}
+.mvbox{margin:14px 0}

@@ -29,6 +29,7 @@ function sheetBody(){
     return `<div class="row between"><h2>${esc(ex.name)}</h2><button class="btn sm" data-act="closeadd">Chiudi</button></div>
       ${ex.note?`<p class="small" style="margin:10px 0 0">${esc(ex.note)}</p>`:''}
       ${img?`<img src="${img}" alt="Foto di ${esc(ex.name)}" style="width:100%;border-radius:20px;margin:14px 0;display:block">`:`<p class="muted" style="margin:12px 0">Nessuna foto. Scatta o scegli una foto del macchinario in palestra: ti aiuta a riconoscerlo la volta dopo.</p>`}
+      ${moveBlock(ex.name, SH.mv)}
       <div class="stack"><button class="btn pri" data-act="expick">${img?'Cambia foto':'Aggiungi foto'}</button><input id="exfile" type="file" accept="image/*" hidden>
       ${img?`<button class="btn" data-act="exrm">Rimuovi foto</button>`:''}
       <a class="btn" style="text-align:center;text-decoration:none;display:block" href="${exVideoUrl(ex.name)}" target="_blank" rel="noopener">Guarda come si fa (video)</a></div>`;
@@ -338,6 +339,7 @@ document.addEventListener('click', ev => {
   else if(a==='schcancel'){ S.schedaPrev=null; S.schedaMsg=''; render(); }
   else if(a==='schgo') applyScheda();
   else if(a==='exview') openSheet('exview',{exDi:+el.dataset.di, exId:el.dataset.id});
+  else if(a==='mvtab'){ SH.mv = el.dataset.v; paintSheet(); }
   else if(a==='expick'){ const f=$('exfile'); if(f) f.click(); }
   else if(a==='exrm'){ const id=SH.exId; S.exImg[id]=null; enqueue(()=>Store.set('ex-'+id,{})); paintSheet(); render(); }
   else if(a==='exadd') openSheet('ex',{exDi:+el.dataset.di});
