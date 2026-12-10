@@ -95,19 +95,19 @@ mv('pushdown',{
   m:{v:'s',fl:122,p:[{h:[100,62],t:84,ua:268,fa:30,th:270,sh:270},{h:[100,62],t:84,ua:268,fa:278,th:270,sh:270}],
      eq:(j,i,fl,top)=> top ? hnd(j.W) : rc(132,4,6,fl-4,'f',2)+ci([128,6],4,'f')+ln([128,6],j.W,1.5,'fl')},
   d:{v:'s',fl:122,p:[{h:[100,62],t:22,ua:188,fa:270,th:266,sh:274},{h:[100,62],t:22,ua:188,fa:186,th:266,sh:274}],
-     eq:(j,i,fl,top)=> top ? dbl(j.W) : bench(130,170,j.S[1]+22,fl)},
+     eq:(j,i,fl,top)=> top ? dbl(j.W) : bench(130,170,j.S[1]+22,fl)+ln(j.S,[j.S[0]+3,j.S[1]+22],5,'b2')},
   name:'Kickback con manubrio',
   ms:["Gomiti attaccati ai fianchi, busto leggermente avanti.","Spingi la presa in basso fino a distendere le braccia.","Risali piano fino a 90°, spalle ferme."],
-  ds:["Busto inclinato, schiena dritta, gomito alto vicino al corpo.","Estendi l'avambraccio all'indietro, gomito fermo.","Torna piano. Peso leggero."]});
+  ds:["Appoggia un ginocchio e una mano sulla panca. Schiena dritta, quasi orizzontale.","Con l'altra mano prendi il manubrio. Il braccio è fermo: gomito alto, attaccato al fianco, piegato a 90°.","Stendi l'avambraccio all'indietro fino a distendere il braccio. Stringi il tricipite per 1 secondo.","Torna a 90° piano. Si muove solo l'avambraccio, la spalla resta ferma. Peso leggero."]});
 
 mv('triext',{
   m:{v:'s',fl:118,p:[{h:[100,88],t:95,ua:330,fa:60,th:0,sh:-90},{h:[100,88],t:95,ua:330,fa:297,th:0,sh:-90}],
      eq:(j,i,fl,top)=> top ? hnd(j.W) : seat(j)+bpad(j)+rc(j.E[0]-14,j.E[1]-2,26,5,'fp',2)},
   d:{v:'s',fl:122,p:[{h:[100,62],t:22,ua:188,fa:270,th:266,sh:274},{h:[100,62],t:22,ua:188,fa:186,th:266,sh:274}],
-     eq:(j,i,fl,top)=> top ? dbl(j.W) : bench(130,170,j.S[1]+22,fl)},
+     eq:(j,i,fl,top)=> top ? dbl(j.W) : bench(130,170,j.S[1]+22,fl)+ln(j.S,[j.S[0]+3,j.S[1]+22],5,'b2')},
   name:'Kickback con manubrio',
   ms:["Regola il sedile: gomiti appoggiati al cuscino.","Spingi in basso fino a distendere le braccia.","Risali piano, senza staccare i gomiti."],
-  ds:["Busto inclinato, schiena dritta, gomito alto vicino al corpo.","Estendi l'avambraccio all'indietro, gomito fermo.","Torna piano. Peso leggero."]});
+  ds:["Appoggia un ginocchio e una mano sulla panca. Schiena dritta, quasi orizzontale.","Con l'altra mano prendi il manubrio. Il braccio è fermo: gomito alto, attaccato al fianco, piegato a 90°.","Stendi l'avambraccio all'indietro fino a distendere il braccio. Stringi il tricipite per 1 secondo.","Torna a 90° piano. Si muove solo l'avambraccio, la spalla resta ferma. Peso leggero."]});
 
 mv('legpress',{
   m:{v:'s',fl:118,p:[{h:[62,90],t:125,ua:300,fa:350,th:60,sh:-20},{h:[62,90],t:125,ua:300,fa:350,th:35,sh:28}],
@@ -219,12 +219,13 @@ function moveOf(name){
   if(/lateral|alzate lat/.test(t)) return 'lateral';
   if(/pushdown|push down/.test(t)) return 'pushdown';
   if(/tricip|triceps/.test(t)) return 'triext';
+  if(/calf|polpacc/.test(t)) return 'calf';
+  if(/hack/.test(t)) return 'legpress';
   if(/leg press|pressa/.test(t)) return 'legpress';
   if(/leg ext/.test(t)) return 'legext';
   if(/leg curl|femoral/.test(t)) return 'legcurl';
   if(/glute|gluteo|hip thrust/.test(t)) return 'glute';
   if(/abduct/.test(t)) return 'abduct';
-  if(/calf|polpacc/.test(t)) return 'calf';
   if(/lat machine|pulldown|lat pull/.test(t)) return 'lat';
   if(/low row/.test(t)) return 'lowrow';
   if(/appoggiat|chest.?support/.test(t)) return 'csrow';
