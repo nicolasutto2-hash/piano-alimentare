@@ -212,6 +212,7 @@ mv('crunch',{
 // ---- scelta del movimento in base al nome ----
 function moveOf(name){
   const t = String(name||'').toLowerCase();
+  if(/rear delt|posterior/.test(t)) return 'reardelt';
   if(/incline|inclinat/.test(t)) return 'incline';
   if(/chest press|panca|distension/.test(t)) return 'chest';
   if(/pec|fly|croci/.test(t)) return 'fly';
@@ -227,7 +228,6 @@ function moveOf(name){
   if(/lat machine|pulldown|lat pull/.test(t)) return 'lat';
   if(/low row/.test(t)) return 'lowrow';
   if(/appoggiat|chest.?support/.test(t)) return 'csrow';
-  if(/rear delt|posterior/.test(t)) return 'reardelt';
   if(/curl|bicip/.test(t)) return 'curl';
   if(/abdominal|crunch|addom/.test(t)) return 'crunch';
   return null;
