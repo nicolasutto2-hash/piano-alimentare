@@ -25,6 +25,14 @@ function schedaCard(){
     ${S.schedaMsg?`<p class="small" style="margin:10px 0 0;color:var(--warn)">${esc(S.schedaMsg)}</p>`:''}</section>`;
   return h;
 }
+function trainDaysCard(){
+  const train = [...S.settings.train].sort((a,b)=>a-b);
+  let h = `<section class="card"><h2>I tuoi giorni di ${sportLabel()}</h2><p class="small muted" style="margin:6px 0 12px">In questi giorni il menù si adatta all'allenamento e l'obiettivo sale di ${trainBonus()} kcal. Se un giorno cambia, lo modifichi dal Menù con "Oggi non mi alleno" o "Oggi mi alleno". Orari e sport si cambiano da Il mio profilo.</p>
+    <div class="chips" style="flex-wrap:wrap;overflow:visible">${DAYS.map((n,i)=>`<button class="chip ${isTrain(i)?'on':''}" data-act="traintoggle" data-i="${i}" aria-pressed="${isTrain(i)}">${n}</button>`).join('')}</div>
+    ${train.length!==3?`<p class="small muted" style="margin:6px 0 0">Ne hai scelti ${train.length}. </p>`:''}
+    ${CFG.powder?`<div style="margin-top:14px"><label for="prek">Calorie di una dose di pre workout (kcal)</label><input id="prek" type="number" inputmode="numeric" min="0" max="200" value="${S.settings.preKcal ?? 10}"><p class="small muted" style="margin:6px 0 0">Guarda l'etichetta del barattolo: spesso sono poche. Controlla anche la caffeina per dose.</p></div>`:''}</section>`;
+  return h;
+}
 function viewAllenaMgmt(){
   const td = dayIdx(todayStr()), train = [...S.settings.train].sort((a,b)=>a-b);
   let h = `<section class="card"><h2>I tuoi giorni di ${sportLabel()}</h2><p class="small muted" style="margin:6px 0 12px">In questi giorni il menù si adatta all'allenamento e l'obiettivo sale di ${trainBonus()} kcal. Se un giorno cambia, lo modifichi dal Menù con "Oggi non mi alleno" o "Oggi mi alleno". Orari e sport si cambiano da Il mio profilo.</p>
@@ -137,8 +145,10 @@ function tickClocks(){
   if(a && S.sess) a.textContent = fmtClock(Date.now()-S.sess.start);
   if(S.sess) document.querySelectorAll('.sesst').forEach(x=>x.textContent=fmtClock(Date.now()-S.sess.start));
   let pl = document.getElementById('sesspill'); const ss = loadSess();
-  if(!pl){ pl = document.createElement('button'); pl.id='sesspill'; pl.className='sesspill num'; pl.setAttribute('data-act','go'); pl.setAttribute('data-p','allena'); pl.setAttribute('aria-label','Sessione in corso, apri Allenamento'); document.body.appendChild(pl); }
-  pl.hidden = !ss || S.page==='allena'; if(ss){ pl.textContent = '● Sessione '+fmtClock(Date.now()-ss.start); pl.style.bottom = S.rest ? 'calc(130px + env(safe-area-inset-bottom,0px))' : 'calc(16px + env(safe-area-inset-bottom,0px))'; }
+  if(!pl && ss){ pl = document.createElement('button'); pl.id='sesspill'; pl.className='sesspill num'; pl.setAttribute('data-act','go'); pl.setAttribute('data-p','allena'); pl.setAttribute('aria-label','Sessione in corso, apri Allenamento'); document.body.appendChild(pl); }
+  if(!pl) return;
+  if(!ss || S.page==='allena'){ pl.hidden = true; return; }
+  pl.hidden = false; if(ss){ pl.textContent = '● Sessione '+fmtClock(Date.now()-ss.start); pl.style.bottom = S.rest ? 'calc(130px + env(safe-area-inset-bottom,0px))' : 'calc(16px + env(safe-area-inset-bottom,0px))'; }
   if(b) b.textContent = fmtClock(swMs());
 }
 setInterval(()=>{ tickRest(); tickClocks(); }, 500);

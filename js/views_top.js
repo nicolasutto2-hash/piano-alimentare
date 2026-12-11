@@ -35,7 +35,6 @@ const PAGES = [
   {id:'sett', n:'Riepilogo settimana', sub:'Come sta andando', ic:'report'},
   {id:'spesa', n:'Spesa', sub:'La lista della settimana', ic:'spesa'},
   {id:'prep', n:'Cosa preparare', sub:'Meal prep e conservazione', ic:'prep'},
-  {id:'allena', n:'Allenamento', sub:'Giorni, scheda e carichi', ic:'allena'},
   {id:'prog', n:'Peso e misure', sub:'I tuoi progressi', ic:'scale'},
   {id:'check', n:'Check-up corpo', sub:'Composizione, forza e mobilità', ic:'report'},
   {id:'esami', n:'Esami del sangue', sub:'I tuoi valori nel tempo', ic:'flask'},
