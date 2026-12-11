@@ -1,5 +1,5 @@
 // Prima la rete (aggiornamenti subito), poi la copia salvata per usare l'app senza internet.
-const CACHE = 'palestra-v16';
+const CACHE = 'palestra-v17';
 const CORE = ['./', 'index.html', 'style.css', 'app.js','moves.js','body.js','img/abdd.jpg','img/abduct.jpg','img/alzate.jpg','img/cavi.jpg','img/chestpl.jpg','img/croci.jpg','img/crociinv.jpg','img/dumbbell.jpg','img/fly.jpg','img/hackd.jpg','img/bi0.jpg','img/bi1.jpg','img/sl0.jpg','img/sl1.jpg','img/kb0.jpg','img/kb1.jpg','img/rd0.jpg','img/rd1.jpg','img/dc0.jpg','img/dc1.jpg','img/tw0.jpg','img/tw1.jpg','img/rc0.jpg','img/rc1.jpg','img/pl1.jpg','img/legext.jpg','img/hipd.jpg','img/hipthrust.jpg','img/lat.jpg','img/latd.jpg','img/legcurl.jpg','img/legpress.jpg','img/rowpl.jpg', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
