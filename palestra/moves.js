@@ -225,7 +225,7 @@ mv('crunch',{
 // ---- scelta del movimento in base al nome ----
 function moveOf(name){
   const t = String(name||'').toLowerCase();
-  if(/rear delt|posterior|upper back/.test(t)) return 'reardelt';
+  if(/rear delt|posterior|upper back|croci inverse|reverse fly/.test(t)) return 'reardelt';
   if(/incline|inclinat/.test(t)) return 'incline';
   if(/chest press|panca|distension/.test(t)) return 'chest';
   if(/pec|fly|croci/.test(t)) return 'fly';
