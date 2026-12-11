@@ -209,6 +209,10 @@ mv('curl',{
   ms:["Regola il sedile: ascelle sul cuscino.","Sali senza staccare i gomiti e contrai.","Scendi in 3 secondi fino quasi a braccio disteso."],
   ds:["In piedi, gomiti fermi accanto ai fianchi.","Sali senza dondolare con il busto.","Scendi piano fino a braccio disteso."]});
 
+mv('twist',{txt:1,name:'Russian twist con palla medica',ms:["Seduto, schiena dritta, ginocchia piegate, palla medica al petto.","Ruota il busto da un lato, poi dall'altro, tenendo la palla vicina.","Muoviti piano e respira."]});
+mv('legraise',{txt:1,name:'Crunch inverso a corpo libero',ms:["Sdraiato, mani lungo i fianchi, ginocchia piegate a 90 gradi.","Porta le ginocchia verso il petto alzando il bacino di poco.","Scendi piano, schiena bassa sempre a terra."]});
+mv('kbcarry',{txt:1,name:'Camminata con kettlebell',ms:["Kettlebell leggero in una mano, lungo il fianco.","Cammina dritto con il busto fermo, senza inclinarti.","Dopo 20 passi cambia mano."]});
+
 mv('crunch',{
   m:{v:'s',fl:118,p:[{h:[100,88],t:97,ua:300,fa:85,th:0,sh:-90,hd:0},{h:[100,88],t:62,ua:300,fa:85,th:0,sh:-90,hd:-10}],
      eq:(j,i,fl,top)=> top ? rc(j.S[0]+3,j.S[1]+1,8,20,'q',3) : seat(j)+stack(58,fl-50)},
@@ -240,6 +244,9 @@ function moveOf(name){
   if(/low row/.test(t)) return 'lowrow';
   if(/appoggiat|chest.?support/.test(t)) return 'csrow';
   if(/curl|bicip/.test(t)) return 'curl';
+  if(/russian|twist|palla medica/.test(t)) return 'twist';
+  if(/crunch inverso|leg raise/.test(t)) return 'legraise';
+  if(/kettlebell|carry/.test(t)) return 'kbcarry';
   if(/abdominal|crunch|addom/.test(t)) return 'crunch';
   return null;
 }
@@ -251,7 +258,9 @@ const VIEWN = {t:' (vista dall\'alto)', f:' (vista da davanti)', s:''};
 window.moveKey = moveOf;
 window.moveBlock = function(name, which){
   const k = moveOf(name); if(!k) return '';
-  const m = M[k], w = which==='d' ? 'd' : 'm', v = m[w];
+  const m = M[k];
+  if(m.txt) return '<div class="mvbox"><b>Come si fa</b><ol class="small mvsteps" style="margin-top:8px">'+m.ms.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
+  const w = which==='d' ? 'd' : 'm', v = m[w];
   const steps = (w==='d' ? m.ds : m.ms).map(x=>'<li>'+x+'</li>').join('');
   return '<div class="mvbox"><div class="row between" style="margin-bottom:8px"><b>Come si fa</b></div>'+
     '<div class="chips" style="margin-bottom:8px"><button class="chip '+(w==='m'?'on':'')+'" data-a="mvtab" data-v="m">Macchina</button><button class="chip '+(w==='d'?'on':'')+'" data-a="mvtab" data-v="d">Manubri</button></div>'+
