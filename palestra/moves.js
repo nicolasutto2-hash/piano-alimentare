@@ -211,7 +211,7 @@ mv('curl',{
 
 mv('twist',{txt:1,name:'Russian twist con palla medica',ms:["Seduto, schiena dritta, ginocchia piegate, palla medica al petto.","Ruota il busto da un lato, poi dall'altro, tenendo la palla vicina.","Muoviti piano e respira."]});
 mv('legraise',{txt:1,name:'Crunch inverso a corpo libero',ms:["Sdraiato, mani lungo i fianchi, ginocchia piegate a 90 gradi.","Porta le ginocchia verso il petto alzando il bacino di poco.","Scendi piano, schiena bassa sempre a terra."]});
-mv('kbcarry',{txt:1,name:'Camminata con kettlebell',ms:["Kettlebell leggero in una mano, lungo il fianco.","Cammina dritto con il busto fermo, senza inclinarti.","Dopo 20 passi cambia mano."]});
+mv('plank',{txt:1,name:'Plank sui gomiti',ms:["Avambracci a terra, gomiti sotto le spalle.","Corpo dritto dalla testa ai talloni, addome e glutei stretti.","Respira normale e tieni la posizione per i secondi indicati."]});
 
 mv('crunch',{
   m:{v:'s',fl:118,p:[{h:[100,88],t:97,ua:300,fa:85,th:0,sh:-90,hd:0},{h:[100,88],t:62,ua:300,fa:85,th:0,sh:-90,hd:-10}],
@@ -246,7 +246,7 @@ function moveOf(name){
   if(/curl|bicip/.test(t)) return 'curl';
   if(/russian|twist|palla medica/.test(t)) return 'twist';
   if(/crunch inverso|leg raise/.test(t)) return 'legraise';
-  if(/kettlebell|carry/.test(t)) return 'kbcarry';
+  if(/plank/.test(t)) return 'plank';
   if(/abdominal|crunch|addom/.test(t)) return 'crunch';
   return null;
 }
