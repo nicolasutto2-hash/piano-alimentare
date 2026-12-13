@@ -53,7 +53,7 @@ function firstNum(s,d){var m=/\d+/.exec(String(s));return m?m[0]:(d||'');}
 /* ---------- dati ---------- */
 function setH(){document.documentElement.style.setProperty('--H',window.innerHeight+'px');}
 setH();window.addEventListener('resize',setH);window.addEventListener('orientationchange',function(){setTimeout(setH,300);});
-var VERSION='2026-12-11.6';
+var VERSION='2026-12-13.1';
 var SCH=[{"wd": 0, "title": "Petto e tricipiti", "warm": "1) 5–8 minuti di cyclette o camminata veloce. 2) Mobilità di spalle, gomiti e polsi, con movimenti lenti e senza dolore (2 minuti). 3) Una o due serie leggere di Chest Press (15 ripetizioni con poco peso).", "cardio": "Camminata in salita sul tapis roulant, pendenza 7–9%, passo svelto (10–12 min).", "ex": [["Chest Press a dischi (Plate Loaded)", 4, "6–8", 120, "Gomiti a 45°, spalle basse e indietro. Spingi senza bloccare i gomiti e scendi in 2–3 secondi.", "img/chestpl.jpg", "", [[30, 8], [30, 8], [35, 6], [35, 6]], "stima", ""], ["Panca inclinata con bilanciere (rack con fermi)", 3, "10", 75, "Usa il rack con le guide e i fermi, regolati in modo che i fermi siano appena sotto il petto. Bilanciere da 20 kg con 5 kg per parte: totale 30 kg. Gomiti a 45 gradi, spalle giù e indietro. Scendi piano fino a sfiorare il petto e spingi senza bloccare i gomiti. Se non ce la fai, appoggia sui fermi.", "img/bi0.jpg", "d", [[30, 10], [30, 10], [30, 10]], "stima", "img/bi1.jpg"], ["Pectoral (macchina)", 3, "8", 60, "Carico moderato, apertura controllata fino alla linea del petto, senza forzare l'allungamento.", "img/fly.jpg", "", [[15, 8], [15, 8], [15, 8]], "pt", "img/croci.jpg"], ["Alzate laterali con manubri", 3, "8", 60, "Manubri leggeri. Sali solo fino sotto la linea delle spalle, con i gomiti un po' piegati.", "img/sl1.jpg", "d", [[5, 8], [5, 8], [5, 8]], "pt", "img/alzate.jpg"], ["Pushdown ai cavi (corda)", 3, "12", 60, "Gomiti fermi lungo i fianchi, estendi completamente le braccia e risali con controllo.", "img/cavi.jpg", "", [[12.5, 12], [12.5, 12], [12.5, 12]], "stima", ""], ["Kickback tricipiti con manubrio", 3, "12", 60, "Un ginocchio e una mano sulla panca, schiena dritta. Gomito fermo vicino al fianco: si muove solo l'avambraccio.", "img/kb0.jpg", "d", [[4, 12], [4, 12], [4, 12]], "stima", "img/kb1.jpg"]]}, {"wd": 2, "title": "Gambe e glutei", "warm": "1) 5–8 minuti di cyclette. 2) Mobilità di anche e caviglie, con affondi lenti e squat a corpo libero (2 minuti). 3) Una o due serie leggere di Hack Squat (15 ripetizioni con poco peso).", "cardio": "Cyclette a ritmo sostenuto (10–12 min).", "ex": [["Hack Squat (plate loaded)", 4, "6–8", 120, "Schiena appoggiata, piedi alla larghezza delle spalle. Scendi controllando, ginocchia in linea con le punte. Non bloccare le ginocchia in alto.", "img/hackd.jpg", "", [[30, 8], [30, 8], [40, 6], [40, 6]], "pt", ""], ["Leg Extension (macchina)", 3, "12", 60, "Schiena appoggiata, il cuscino sopra le caviglie. Stendi le gambe fino in alto e fermati 1 secondo, contraendo la coscia. Scendi piano in 2–3 secondi. Non fare strappi.", "img/legext.jpg", "", [[20, 12], [20, 12], [20, 12]], "stima", ""], ["Leg Curl seduto o sdraiato", 4, "10", 60, "Movimento fluido e controllato sia nella flessione che nel ritorno, per i muscoli femorali.", "img/legcurl.jpg", "", [[20, 10], [20, 10], [20, 10], [20, 10]], "stima", ""], ["Stacco rumeno con manubri", 3, "10", 90, "Schiena dritta, manubri vicini alle gambe. Porta il sedere indietro e scendi fino a sentire il femorale che si allunga. Risali spingendo i fianchi in avanti.", "img/rd0.jpg", "d", [[8, 10], [8, 10], [8, 10]], "stima", "img/rd1.jpg"], ["Hip Thrust (plate loaded)", 3, "10", 75, "Spingi con i talloni, contrai i glutei in alto e scendi lentamente.", "img/hipthrust.jpg", "", [[0, 10], [0, 10], [0, 10]], "pt", "img/hipd.jpg"], ["Abductor (macchina)", 3, "8", 60, "Movimento lento, senza strappi, carico moderato.", "img/abduct.jpg", "", [[37.5, 8], [37.5, 8], [37.5, 8]], "pt", "img/abdd.jpg"], ["Adductor (macchina)", 3, "8", 60, "Schiena appoggiata, cuscini all'interno delle ginocchia. Chiudi le gambe piano e fermati 1 secondo. Riapri lentamente, senza far battere i pesi.", "img/abduct.jpg", "", [[15, 8], [15, 8], [15, 8]], "pt", ""], ["Calf alla Leg Press (gambe tese)", 4, "12–15", 60, "Gambe quasi tese, punte sulla parte bassa della pedana. Scendi con i talloni fino in fondo e fermati 2 secondi, poi sali sulle punte. Nell'ultima serie, quando non riesci più a salire in alto, continua con mezze ripetizioni solo nella parte bassa, finché non ne fai più. Niente rimbalzi.", "img/legpress.jpg", "", [[30, 12], [30, 12], [30, 12], [30, 12]], "stima", ""]]}, {"wd": 4, "title": "Schiena e bicipiti", "warm": "1) 5–8 minuti di camminata veloce o cyclette. 2) Mobilità di spalle e scapole, con movimenti lenti e senza dolore (2 minuti). 3) Una o due serie leggere di Lat Machine (15 ripetizioni con poco peso).", "cardio": "Camminata sul tapis roulant o cyclette a ritmo moderato-sostenuto (10–12 min).", "ex": [["Lat Machine presa neutra o stretta", 4, "6–8", 120, "Tira verso il petto, scapole basse, senza dondolare con il busto. Evita la presa dietro la testa.", "img/lat.jpg", "", [[35, 8], [35, 8], [40, 6], [40, 6]], "pt", "img/latd.jpg"], ["Row a petto appoggiato (Plate Loaded)", 4, "6–8", 120, "Petto sul supporto, tira con i gomiti e non con le mani, controlla il ritorno.", "img/rowpl.jpg", "", [[35, 8], [35, 8], [40, 6], [40, 6]], "pt", ""], ["Croci inverse alla Pectoral (Reverse Fly)", 3, "8", 60, "Usa la Pectoral al contrario: siediti con il petto appoggiato allo schienale e regola il sedile così le maniglie sono all'altezza delle spalle. Apri le braccia all'indietro fino alla linea del busto, gomiti appena piegati. Peso leggero, senza slanci.", "img/fly.jpg", "", [[7.5, 8], [7.5, 8], [7.5, 8]], "pt", "img/crociinv.jpg"], ["Curl con manubri", 4, "10", 60, "Gomiti fermi, controlla la discesa, non oscillare con la schiena.", "img/dc0.jpg", "d", [[6, 10], [6, 10], [6, 10], [6, 10]], "stima", "img/dc1.jpg"], ["Alzate laterali al cavo (Low Pulley)", 3, "12", 60, "Cavo basso, maniglia nella mano lontana dal cavo, davanti al corpo. Sali di lato fino all'altezza della spalla, gomito appena piegato, senza strappi. Scendi piano. Fai tutte le ripetizioni con un braccio, poi cambia.", "img/cavi.jpg", "", [[2.5, 12], [2.5, 12], [2.5, 12]], "stima", ""], ["Russian twist con palla medica", 3, "20", 45, "Seduto, schiena dritta, ginocchia piegate. Palla medica davanti al petto. Ruota il busto a destra e a sinistra (10 per lato). Tieni la palla vicina al corpo e muoviti piano.", "img/tw0.jpg", "", [[4, 20], [4, 20], [4, 20]], "stima", "img/tw1.jpg"], ["Crunch inverso a corpo libero", 3, "15", 45, "Sdraiato, mani lungo i fianchi, ginocchia piegate a 90°. Porta le ginocchia verso il petto alzando il bacino di pochi centimetri. Scendi piano senza appoggiare i piedi. La zona bassa della schiena resta a terra.", "img/rc0.jpg", "", [], "stima", "img/rc1.jpg"], ["Plank sui gomiti (secondi)", 3, "40", 45, "Gomiti sotto le spalle, avambracci a terra, corpo in linea dritta dalla testa ai talloni. Stringi addome e glutei, non lasciar cadere il bacino. Le ripetizioni sono secondi: parti da 30–40 e prova ad aumentare.", "img/pl1.jpg", "", [], "stima", ""]]}];
 function ex(name,sets,reps,rest,note,img,how,plan,src,demo){var k=window.moveKey?window.moveKey(name):null;return {id:uid(),name:name,sets:sets,reps:reps,rest:rest,muscles:window.muscleList?window.muscleList(name):[],alt:window.moveAlt?window.moveAlt(name):'',tips:[],note:note||'',img:img||(k&&k!=='twist'&&k!=='legraise'&&k!=='plank'?'img/'+k+'.jpg':''),how:how||'',plan:plan||null,src:src||'',demo:demo||''};}
 function starter(){
@@ -205,6 +205,20 @@ function finishSession(){
  var log={id:uid(),date:ymd(new Date()),dayId:s.dayId,name:s.name,start:s.start,min:min,exs:exs};
  S.logs.push(log);save();SESS=null;saveSess();
  V.sheet={t:'done',log:log};V.tab='home';render();
+}
+function editRows(lg){
+ var day=S.plan.days.filter(function(d){return d.id===lg.dayId;})[0]||S.plan.days.filter(function(d){return d.title===lg.name;})[0],rows=[],used={};
+ function fromLog(name){return lg.exs.filter(function(e){return e.name===name;})[0];}
+ function mk(name,muscles,want,plan){
+  var le=fromLog(name),sets=[],nw=0;
+  if(le){used[name]=1;le.sets.forEach(function(x){sets.push({kg:x.kg?String(x.kg):'',reps:String(x.reps||''),w:!!x.w,pr:!!x.pr,done:true});if(!x.w)nw++;});}
+  for(var i=nw;i<want;i++){var p=plan&&plan[i]?plan[i]:null,pv=sets.length?sets[sets.length-1]:null;
+   sets.push({kg:p?String(p[0]||''):(pv?pv.kg:''),reps:p?String(p[1]):(pv?pv.reps:''),w:false,pr:false,done:false});}
+  rows.push({name:name,muscles:muscles||[],sets:sets});
+ }
+ if(day)day.exercises.forEach(function(e){mk(e.name,e.muscles,e.plan&&e.plan.length?e.plan.length:(parseInt(e.sets,10)||3),e.plan);});
+ lg.exs.forEach(function(e){if(!used[e.name]&&(!day||!day.exercises.some(function(x){return x.name===e.name;})))mk(e.name,e.muscles,0,null);});
+ return rows;
 }
 function curEx(){
  var s=SESS;if(s.open!=null&&s.exs[s.open])return s.open;
@@ -465,15 +479,24 @@ function vSheet(){
   return sheetShell(s.id?'Modifica giorno':'Nuovo giorno','Annulla',db,'<button class="btn" data-a="daysave">Salva</button>');
  }
  if(s.t==='plates'){return sheetShell('Calcolatore dischi','Chiudi','<label class="f" style="margin-top:0">Peso totale (kg)</label><input class="t" id="pk" inputmode="decimal" value="'+esc(s.kg)+'"><label class="f">Bilanciere</label><select class="t" id="pb"><option value="20">20 kg (olimpico)</option><option value="15">15 kg</option><option value="10">10 kg</option><option value="0">Nessuno</option></select><div class="card" style="margin-top:16px" id="pout">'+platesHtml(s.kg,20)+'</div>');}
+ if(s.t==='ledit'){
+  var bl='<label class="f" style="margin-top:0">Durata (minuti)</label><input class="t" id="lmin" inputmode="numeric" value="'+esc(s.min)+'"><p class="mut sm" style="margin-top:8px">Tocca il quadratino per segnare le serie che hai fatto. Puoi cambiare kg e ripetizioni.</p>';
+  s.rows.forEach(function(e,ei){
+   bl+='<div class="card" style="margin-top:14px"><b>'+esc(e.name)+'</b><div class="setrow h"><span></span><span>KG</span><span>RIP.</span><span></span></div>';
+   var n=0;e.sets.forEach(function(x,si){if(!x.w)n++;
+    bl+='<div class="setrow'+(x.done?' done':'')+(x.w?' w':'')+'"><span class="n">'+(x.w?'R':n)+'</span><input inputmode="decimal" aria-label="Kg" data-le="'+ei+'" data-ls="'+si+'" data-lf="kg" value="'+esc(x.kg)+'"><input inputmode="numeric" aria-label="Ripetizioni" data-le="'+ei+'" data-ls="'+si+'" data-lf="reps" value="'+esc(x.reps)+'"><button class="cb" data-a="lstog" data-e="'+ei+'" data-s="'+si+'" aria-label="Fatta">'+ic('check')+'</button></div>';});
+   bl+='</div>';});
+  return sheetShell('Modifica allenamento','Chiudi',bl,'<button class="btn" data-a="lsave">Salva</button>');
+ }
  if(s.t==='hist'){
-  var hh=S.logs.length?S.logs.slice().reverse().map(function(l){return '<div class="row">'+'<div class="sp">'+logRow(l)+'</div><button class="mut" aria-label="Elimina" data-a="logdel" data-id="'+l.id+'" style="font-size:22px;padding:6px">×</button></div>';}).join(''):'<div class="empty">Nessun allenamento ancora.<br>Il primo è il più difficile 💪</div>';
+  var hh=S.logs.length?S.logs.slice().reverse().map(function(l){return '<div class="row">'+'<div class="sp">'+logRow(l)+'</div><button class="mut" aria-label="Elimina" data-a="ledit" data-id="'+l.id+'" data-f="hist" style="font-size:13px;padding:6px;color:var(--lime)">Modifica</button><button class="mut" aria-label="Elimina" data-a="logdel" data-id="'+l.id+'" style="font-size:22px;padding:6px">×</button></div>';}).join(''):'<div class="empty">Nessun allenamento ancora.<br>Il primo è il più difficile 💪</div>';
   return sheetShell('Storico','Chiudi',hh);
  }
  if(s.t==='done'){
   var lg=s.log,n=streak();
   return '<div class="ov"><div class="sheet"><div class="grab"></div><div class="sb" style="text-align:center;padding:26px 18px 8px"><div class="big-ok">'+ic('check')+'</div><h3 style="margin:0">Allenamento completato!</h3><p class="mut" style="margin:6px 0 20px">'+esc(lg.name)+'</p>'+
    (lg.exs.reduce(function(a,e){return a+e.sets.filter(function(x){return x.pr;}).length;},0)?'<div class="card" style="margin-bottom:12px;border-color:#3d4a14">🏆 <b class="lime">'+(function(n){return n===1?'Nuovo record personale!':n+' nuovi record personali!';})(lg.exs.reduce(function(a,e){return a+e.sets.filter(function(x){return x.pr;}).length;},0))+'</b></div>':'')+'<div class="card stats" style="text-align:left"><div><div class="mut sm">Tempo</div><div class="v num">'+lg.min+'m</div></div><div><div class="mut sm">Serie</div><div class="v num">'+lg.exs.reduce(function(a,e){return a+e.sets.filter(function(x){return !x.w;}).length;},0)+'</div></div><div><div class="mut sm">Volume</div><div class="v lime num">'+fmtKg(logVol(lg))+'</div></div></div>'+
-   '<div class="card" style="margin-top:12px">'+weekRow()+'<div class="mut sm" style="margin-top:12px">Streak: <b class="lime">'+n+' '+(n===1?'settimana':'settimane')+'</b></div></div></div><div class="sf"><button class="btn" data-a="close">Fatto</button></div></div></div>';
+   '<div class="card" style="margin-top:12px">'+weekRow()+'<div class="mut sm" style="margin-top:12px">Streak: <b class="lime">'+n+' '+(n===1?'settimana':'settimane')+'</b></div></div></div><div class="sf"><button class="btn sec2" data-a="ledit" data-id="'+lg.id+'" style="margin-bottom:10px">Modifica allenamento</button><button class="btn" data-a="close">Fatto</button></div></div></div>';
  }
  return '';
 }
@@ -646,6 +669,15 @@ function more(a,el,D,ev){
  if(a==='smin'){V.min=true;render();return true;}
  if(a==='sresume'){V.min=false;render();return true;}
  if(a==='xphclear'){V.sheet.img='';var im=document.getElementById('xphimg');if(im){im.removeAttribute('src');im.style.display='none';}el.remove();return true;}
+ if(a==='ledit'){var lg0=S.logs.filter(function(q){return q.id===D('id');})[0];if(lg0){V.sheet={t:'ledit',id:lg0.id,from:D('f')||'done',min:String(lg0.min),rows:editRows(lg0)};render();}return true;}
+ if(a==='lstog'){var rw=V.sheet.rows[+D('e')].sets[+D('s')];rw.done=!rw.done;render();return true;}
+ if(a==='lsave'){
+  var lg1=S.logs.filter(function(q){return q.id===V.sheet.id;})[0],nex=[];
+  V.sheet.rows.forEach(function(e){var ds=e.sets.filter(function(x){return x.done;}).map(function(x){return {kg:num(x.kg),reps:num(x.reps),w:!!x.w,pr:!!x.pr};});if(ds.length)nex.push({name:e.name,muscles:e.muscles,sets:ds});});
+  if(!lg1||!nex.some(function(e){return e.sets.some(function(x){return !x.w;});})){ask('Segna almeno una serie fatta.',function(){},'Ok');return true;}
+  lg1.exs=nex;lg1.min=Math.max(1,parseInt(V.sheet.min,10)||lg1.min);save();
+  V.sheet=V.sheet.from==='hist'?{t:'hist'}:{t:'done',log:lg1};render();return true;
+ }
  if(a==='stk'){V.sheet={t:'stk',m:ymd(today()).slice(0,7)};render();return true;}
  if(a==='stkm'){var q=V.sheet.m.split('-'),dd2=new Date(+q[0],+q[1]-1+(parseInt(D('d'),10)||0),1,12);V.sheet.m=dd2.getFullYear()+'-'+pad(dd2.getMonth()+1);render();return true;}
  if(a==='stkd'){var dk=D('d'),ix=S.extra.indexOf(dk);if(ix>=0)S.extra.splice(ix,1);else S.extra.push(dk);save();render();return true;}
@@ -822,7 +854,7 @@ document.addEventListener('click',function(ev){
  else if(a==='sdel'){var e2=SESS.exs[+D('e')];if(e2.sets.length>1)e2.sets.pop();saveSess();render();}
  else if(a==='rplus'||a==='rmin'){if(SESS.rest){SESS.rest.end+=(a==='rplus'?15000:-15000);SESS.rest.total=Math.max(SESS.rest.total,(SESS.rest.end-Date.now())/1000);saveSess();tick();}}
  else if(a==='rskip'){SESS.rest=null;saveSess();render();}
- else if(a==='sfin'){finishSession();}
+ else if(a==='sfin'){var anyDone=SESS&&SESS.exs.some(function(e){return e.sets.some(function(x){return x.done&&!x.w;});});if(anyDone)ask('Vuoi terminare l\'allenamento? Potrai comunque aggiungere dopo le serie che non hai segnato.',function(){finishSession();},'Termina');else finishSession();}
  else if(a==='sexit'){ask('Uscire dall\'allenamento? Le serie non salvate andranno perse.',function(){SESS=null;saveSess();render();},'Esci');}
  else if(a==='export'){
   S.lastBackup=Date.now();save();var blob=new Blob([JSON.stringify({kind:'palestra-backup',version:1,data:S})],{type:'application/json'}),u=URL.createObjectURL(blob),lk=document.createElement('a');
@@ -834,6 +866,8 @@ document.addEventListener('toggle',function(ev){var el=ev.target;if(el.tagName==
 document.addEventListener('input',function(ev){
  var el=ev.target;
  if(el.hasAttribute&&el.hasAttribute('data-f')&&SESS){SESS.exs[+el.getAttribute('data-e')].sets[+el.getAttribute('data-s')][el.getAttribute('data-f')]=el.value;saveSess();}
+ else if(el.hasAttribute&&el.hasAttribute('data-lf')&&V.sheet&&V.sheet.t==='ledit'){V.sheet.rows[+el.getAttribute('data-le')].sets[+el.getAttribute('data-ls')][el.getAttribute('data-lf')]=el.value;}
+ else if(el.id==='lmin'&&V.sheet&&V.sheet.t==='ledit'){V.sheet.min=el.value;}
  else if(el.id==='pname'){S.name=el.value.trim();save();}
  else if(el.id==='pnote'){S.note=el.value;save();}
  else if(el.id==='pkey'){try{localStorage.setItem(AKEY,el.value.trim());}catch(e){}}
