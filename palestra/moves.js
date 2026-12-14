@@ -242,7 +242,7 @@ function moveOf(name){
   if(/adduct/.test(t)) return 'adduct';
   if(/abduct/.test(t)) return 'abduct';
   if(/lat machine|pulldown|lat pull/.test(t)) return 'lat';
-  if(/low row/.test(t)) return 'lowrow';
+  if(/low row|triangolo/.test(t)) return 'lowrow';
   if(/appoggiat|chest.?support/.test(t)) return 'csrow';
   if(/curl|bicip/.test(t)) return 'curl';
   if(/bicicletta|bicycle/.test(t)) return 'bike';
