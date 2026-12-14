@@ -210,6 +210,7 @@ mv('curl',{
   ds:["In piedi, gomiti fermi accanto ai fianchi.","Sali senza dondolare con il busto.","Scendi piano fino a braccio disteso."]});
 
 mv('twist',{txt:1,name:'Russian twist con palla medica',ms:["Seduto, schiena dritta, ginocchia piegate, palla medica al petto.","Ruota il busto da un lato, poi dall'altro, tenendo la palla vicina.","Muoviti piano e respira."]});
+mv('bike',{txt:1,name:'Bicicletta (crunch alternato)',ms:["Sdraiato, schiena bassa a terra, gambe sollevate.","Porta un gomito verso il ginocchio opposto e stendi l'altra gamba.","Cambia lato lentamente, 10 per lato."]});
 mv('legraise',{txt:1,name:'Crunch inverso a corpo libero',ms:["Sdraiato, mani lungo i fianchi, ginocchia piegate a 90 gradi.","Porta le ginocchia verso il petto alzando il bacino di poco.","Scendi piano, schiena bassa sempre a terra."]});
 mv('plank',{txt:1,name:'Plank sui gomiti',ms:["Avambracci a terra, gomiti sotto le spalle.","Corpo dritto dalla testa ai talloni, addome e glutei stretti.","Respira normale e tieni la posizione per i secondi indicati."]});
 
@@ -244,8 +245,9 @@ function moveOf(name){
   if(/low row/.test(t)) return 'lowrow';
   if(/appoggiat|chest.?support/.test(t)) return 'csrow';
   if(/curl|bicip/.test(t)) return 'curl';
+  if(/bicicletta|bicycle/.test(t)) return 'bike';
   if(/russian|twist|palla medica/.test(t)) return 'twist';
-  if(/crunch inverso|leg raise/.test(t)) return 'legraise';
+  if(/crunch inverso|leg raise|sollevamento gambe/.test(t)) return 'legraise';
   if(/plank/.test(t)) return 'plank';
   if(/abdominal|crunch|addom/.test(t)) return 'crunch';
   return null;
